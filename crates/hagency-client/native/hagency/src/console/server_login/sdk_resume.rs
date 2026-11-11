@@ -389,6 +389,7 @@ impl ServerLogin {
         if response.status() == reqwest::StatusCode::NOT_FOUND {
             return Err("native_resume_protocol_unavailable");
         }
+        if response.status().as_u16() == 401 { source.invalidate_authorization(); }
         if matches!(response.status().as_u16(), 401 | 403) {
             // Fresh renewal already proved this exact original account. The
             // rejected device credential can never become current again.

@@ -210,6 +210,8 @@ pub(in crate::console) fn sdk_source_failure(error: NativeError) -> &'static str
     }
 }
 pub trait MatrixTokenSource: Send + Sync {
+    /// A terminal server authentication response fences any cached host proof.
+    fn invalidate_authorization(&self) {}
     /// Trusted host provenance from a new explicit SDK sign-in. Restored SDK
     /// sessions return false; this cannot resurrect issued runtime custody.
     fn permits_explicit_reenrollment(&self) -> bool {

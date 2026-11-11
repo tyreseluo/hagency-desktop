@@ -354,6 +354,9 @@ impl ServerLogin {
             .await
             .map_err(|_| error(503, "matrix_request_outcome_unknown"))?;
         let status = response.status();
+        if status.as_u16() == 401 {
+            if let Some(source) = &session.matrix_source { source.invalidate_authorization(); }
+        }
         let mut bytes = Vec::new();
         while let Some(chunk) = response
             .chunk()

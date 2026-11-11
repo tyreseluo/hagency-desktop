@@ -53,7 +53,7 @@ impl ServerLogin {
             elapsed_ms = started.elapsed().as_millis() as u64,
             "Requesting owner session"
         );
-        let grant = response(
+        let grant = sdk_response(
             client
                 .post(server.join("/hagency/api/v1/sessions/pasion").unwrap())
                 .json(&json!({"accessToken":snapshot.access_token}))
@@ -70,6 +70,7 @@ impl ServerLogin {
                     );
                     "server_unavailable"
                 })?,
+            Some(&source),
         )
         .await?;
         let token = grant["token"]
@@ -79,7 +80,7 @@ impl ServerLogin {
             .to_owned();
         let result = async {
             tracing::debug!(stage="owner_adoption_identity",elapsed_ms=started.elapsed().as_millis() as u64,"Checking owner identity");
-            let identity = get(&client, server.join("/hagency/api/v1/identity").unwrap(), Some(&token)).await?;
+            let identity = sdk_get(&client, server.join("/hagency/api/v1/identity").unwrap(), Some(&token), Some(&source)).await?;
             let subject = identity["subject"].as_str().filter(|s| !s.is_empty() && s.len() <= 255).ok_or("invalid_server_response")?;
             let user = identity["userId"].as_str().filter(|s| !s.is_empty() && s.len() <= 128).ok_or("invalid_server_response")?;
             if identity["mxid"] != expected_owner || identity["issuer"] != server.join("/auth/").unwrap().as_str() || identity["clientId"] != snapshot.client_id || grant["mxid"] != identity["mxid"] || grant["userId"] != identity["userId"] { return Err("matrix_account_mismatch"); }

@@ -80,7 +80,7 @@ impl Fixture {
             shared: Default::default(),
             retired: std::sync::atomic::AtomicBool::new(false),
             logout_requested: std::sync::atomic::AtomicBool::new(false),
-            matrix_checked: tokio::sync::Mutex::new(None),
+            matrix_proof: Default::default(),
         }));
         let requests = Arc::new(AtomicUsize::new(0));
         let authorizations = Arc::new(AtomicUsize::new(0));
@@ -174,10 +174,12 @@ impl Fixture {
                             }
                             json!({})
                         }
+                        "/hagency/api/v1/projects" => json!({"code":"sign_in_required"}),
                         _ => panic!("unexpected native initialization route"),
                     };
+                    let status = if path == "/hagency/api/v1/projects" {401} else {200};
                     let body = value.to_string();
-                    let _=stream.write_all(format!("HTTP/1.1 200 Fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len()).as_bytes()).await;
+                    let _=stream.write_all(format!("HTTP/1.1 {status} Fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len()).as_bytes()).await;
                 });
             }
         });
@@ -234,6 +236,9 @@ impl Source {
     }
 }
 impl MatrixTokenSource for Source {
+    fn invalidate_authorization(&self) {
+        if let Some(service) = self.service.upgrade() { service.matrix_proof.invalidate(); }
+    }
     fn access_token(
         &self,
     ) -> std::pin::Pin<
@@ -729,5 +734,19 @@ async fn desktop_activation_waiter_cancellation_and_logout_keep_original_drain()
     )
     .unwrap();
     assert_eq!(pending, json!([]));
+    f.stop().await;
+}
+
+#[tokio::test]
+async fn management_401_invalidates_a_cached_proof_without_reusing_it() {
+    let f = Fixture::new().await;
+    let key = super::identity_proof::Key {
+        epoch: 1, revision: 0, origin: "https://fixture.invalid/".into(), issuer: "https://fixture.invalid/auth/".into(), owner: "@owner:test".into(), device: "fixture".into(), client: "fixture".into(), token: [7; 32],
+    };
+    f.service.0.matrix_proof.prove(key.clone(), false, || Ok(()), || async { Ok(()) }).await.unwrap();
+    let owner = f.open(Source::normal(&f.service)).await.unwrap();
+    let error = owner.execute(Command::Projects).await.unwrap_err();
+    assert_eq!(error.status, 401);
+    assert_eq!(f.service.0.matrix_proof.prove(key, false, || Ok(()), || async { panic!("401-fenced proof must not authorize") }).await, Err("matrix_authorization_required"));
     f.stop().await;
 }

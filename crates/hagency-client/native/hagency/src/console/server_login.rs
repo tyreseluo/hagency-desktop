@@ -601,6 +601,7 @@ fn session_key(cookie: &str) -> String {
     URL_SAFE_NO_PAD.encode(Sha256::digest(cookie.as_bytes()))
 }
 fn invalidate(session: &mut RemoteSession) {
+    if let Some(source) = &session.matrix_source { source.invalidate_authorization(); }
     session.invalidated = true;
     session.authorized_until = Instant::now();
     if let Some(device) = session.device.take() {
@@ -758,6 +759,9 @@ async fn renew(session: &mut RemoteSession) -> Result<(), Error> {
             eprintln!("hagency owner renewal failure: stage=server_session_transport");
             Error::Unavailable
         })?;
+    if renewal_response.status().as_u16() == 401 {
+        if let Some(source) = &session.matrix_source { source.invalidate_authorization(); }
+    }
     if !renewal_response.status().is_success() {
         eprintln!(
             "hagency owner renewal failure: stage=server_session status={}",
@@ -794,6 +798,7 @@ async fn renew(session: &mut RemoteSession) -> Result<(), Error> {
             .send()
             .await
             .map_err(|_| Error::Unavailable)?;
+        if response.status().as_u16() == 401 { source.invalidate_authorization(); }
         if !response.status().is_success() {
             eprintln!(
                 "hagency owner renewal failure: stage=server_after_refresh status={}",
@@ -803,10 +808,11 @@ async fn renew(session: &mut RemoteSession) -> Result<(), Error> {
         let refreshed = self::response(response).await.map_err(renewal_error)?;
         until = deadline(&refreshed).map_err(|_| Error::Unavailable)?;
     }
-    let identity = get(
+    let identity = sdk_get(
         &client,
         server.join("/hagency/api/v1/identity").unwrap(),
         Some(&session.token),
+        session.matrix_source.as_ref(),
     )
     .await
     .map_err(|code| {
@@ -887,6 +893,18 @@ async fn oauth_refresh_response(response: reqwest::Response) -> Result<Value, Er
         );
     }
     Ok(value)
+}
+async fn sdk_response(reply: reqwest::Response, source: Option<&std::sync::Arc<dyn super::native::MatrixTokenSource>>) -> Result<Value, &'static str> {
+    if reply.status().as_u16() == 401 {
+        if let Some(source) = source { source.invalidate_authorization(); }
+        return Err("sign_in_required");
+    }
+    response(reply).await
+}
+async fn sdk_get(client: &Client, url: Url, token: Option<&str>, source: Option<&std::sync::Arc<dyn super::native::MatrixTokenSource>>) -> Result<Value, &'static str> {
+    let mut request = client.get(url);
+    if let Some(token) = token { request = request.bearer_auth(token); }
+    sdk_response(request.send().await.map_err(|_| "server_unavailable")?, source).await
 }
 async fn response(response: reqwest::Response) -> Result<Value, &'static str> {
     let status = response.status();
@@ -1936,6 +1954,9 @@ impl ServerLogin {
             .await
             .map_err(|_| OwnerError::new(503, "server_unavailable"))?;
         let status = reply.status().as_u16();
+        if status == 401 {
+            if let Some(source) = &session.matrix_source { source.invalidate_authorization(); }
+        }
         let mut raw = Vec::new();
         while let Some(chunk) = reply
             .chunk()

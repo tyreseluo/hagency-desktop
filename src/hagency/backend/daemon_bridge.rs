@@ -66,12 +66,17 @@ impl Service {
         let mut slot = self.0.remote.lock().unwrap_or_else(|p| p.into_inner());
         Ok(Some(
             slot.get_or_insert_with(|| {
-                ControllerClient::new(
+                let client = ControllerClient::new(
                     home,
                     self.0.owner.clone(),
                     self.0.origin.clone(),
                     self.0.epoch + 1,
-                )
+                );
+                let inner = Arc::downgrade(&self.0);
+                client.on_auth_failure(Arc::new(move || {
+                    if let Some(inner) = inner.upgrade() { inner.matrix_proof.invalidate(); }
+                }));
+                client
             })
             .clone(),
         ))

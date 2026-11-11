@@ -24,6 +24,7 @@ pub struct ControllerClient {
     retired: AtomicBool,
     pending: Mutex<Option<Arc<Journal>>>,
     runtime: Option<tokio::runtime::Handle>,
+    auth_failure: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
 }
 impl ControllerClient {
     pub fn new(home: PathBuf, owner: String, origin: String, epoch: u64) -> Arc<Self> {
@@ -36,7 +37,19 @@ impl ControllerClient {
             retired: AtomicBool::new(false),
             pending: Mutex::new(None),
             runtime: tokio::runtime::Handle::try_current().ok(),
+            auth_failure: Mutex::new(None),
         })
+    }
+    /// Notify the trusted host without changing the original RPC receipt or ID.
+    pub fn on_auth_failure(&self, callback: Arc<dyn Fn() + Send + Sync>) {
+        *self.auth_failure.lock().unwrap_or_else(|e| e.into_inner()) = Some(callback);
+    }
+    #[cfg(unix)]
+    fn observe_auth_failure(&self, failure: &NativeError) {
+        if failure.status == 401 {
+            let callback = self.auth_failure.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            if let Some(callback) = callback { callback(); }
+        }
     }
     fn spawn(&self, task: impl std::future::Future<Output = ()> + Send + 'static) {
         if let Some(runtime) = self
@@ -72,7 +85,7 @@ impl ControllerClient {
         }.await;
         match response {
             Ok(Ok(value))=>(Ok(value),true),
-            Ok(Err(failure))=>{let recorded=failure.terminal;(Err(failure.native()),recorded)},
+            Ok(Err(failure))=>{let recorded=failure.terminal;let failure=failure.native();self.observe_auth_failure(&failure);(Err(failure),recorded)},
             Err(error)=>(Err(error),false),
         }
     }

@@ -152,6 +152,9 @@ fn source_error(code: &str) -> NativeError {
     }
 }
 impl MatrixTokenSource for SdkTokens {
+    fn invalidate_authorization(&self) {
+        if let Some(inner) = self.0.upgrade() { inner.matrix_proof.invalidate(); }
+    }
     fn permits_explicit_reenrollment(&self) -> bool {
         self.0.upgrade().is_some_and(|inner| {
             inner.explicit_reenrollment.load(std::sync::atomic::Ordering::Acquire)
@@ -177,55 +180,7 @@ impl MatrixTokenSource for SdkTokens {
                     .upgrade()
                     .ok_or_else(|| source_error("matrix_account_changed"))?,
             );
-            service.check().map_err(|e| source_error(&e))?;
-            let client = crate::sliding_sync::get_client()
-                .ok_or_else(|| source_error("matrix_sign_in_required"))?;
-            let oauth = client.oauth();
-            if oauth.client_id().is_none() {
-                return Err(source_error("matrix_oauth_sign_in_required"));
-            }
-            let metadata = tokio::time::timeout(
-                std::time::Duration::from_secs(8),
-                oauth.cached_server_metadata(),
-            )
-            .await
-            .map_err(|_| source_error("matrix_authorization_unavailable"))?
-            .map_err(|_| source_error("matrix_authorization_unavailable"))?;
-            service.check().map_err(|e| source_error(&e))?;
-            if metadata.issuer.as_str() != format!("{}auth/", service.0.origin) {
-                return Err(source_error("unsupported_hagency_issuer"));
-            }
-            // This actual SDK request refreshes expired OAuth credentials. Do not
-            // call the owner service here: its session lock may be awaiting us.
-            let identity = tokio::time::timeout(std::time::Duration::from_secs(8), client.whoami())
-                .await
-                .map_err(|_| source_error("matrix_authorization_unavailable"))?
-                .map_err(|error| {
-                    source_error(
-                        if crate::session_auth::http_requires_login(&error)
-                        {
-                            "matrix_authorization_required"
-                        } else {
-                            "matrix_authorization_unavailable"
-                        },
-                    )
-                })?;
-            service.check().map_err(|e| source_error(&e))?;
-            if identity.user_id.as_str() != service.0.owner
-                || identity.device_id.as_deref() != client.device_id()
-            {
-                return Err(source_error("matrix_account_mismatch"));
-            }
-            Ok(MatrixAccessToken {
-                access_token: client
-                    .access_token()
-                    .ok_or_else(|| source_error("matrix_authorization_required"))?,
-                client_id: oauth
-                    .client_id()
-                    .ok_or_else(|| source_error("matrix_oauth_sign_in_required"))?
-                    .as_str()
-                    .into(),
-            })
+            service.prove_matrix(false).await.map_err(source_error)
         })
     }
     fn refresh_access_token(
@@ -238,7 +193,12 @@ impl MatrixTokenSource for SdkTokens {
             if client.oauth().client_id().is_none() {
                 return Err(source_error("matrix_oauth_sign_in_required"));
             }
-            refresh_sdk_oauth(&client, || service.check().map_err(|e| source_error(&e))).await?;
+            service.0.matrix_proof.expire();
+            refresh_sdk_oauth(&client, || service.check().map_err(|e| source_error(&e))).await.map_err(|error| {
+                if error.status == 401 { service.0.matrix_proof.invalidate(); }
+                error
+            })?;
+            service.0.matrix_proof.expire();
             // Fresh SDK whoami and issuer/device checks prove the rotated token.
             // A late account transition cannot authorize its old snapshot.
             self.access_token().await
@@ -250,6 +210,7 @@ impl MatrixTokenSource for SdkTokens {
 static CURRENT: LazyLock<Mutex<Option<Service>>> = LazyLock::new(|| Mutex::new(None));
 static PROCESS_CLOSING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 mod lifecycle;
+mod identity_proof;
 mod daemon_bridge;
 mod signin;
 #[cfg(feature = "resource-adoption")]
@@ -296,7 +257,7 @@ struct Inner {
     shared: shared_worker::Worker,
     retired: std::sync::atomic::AtomicBool,
     logout_requested: std::sync::atomic::AtomicBool,
-    matrix_checked: tokio::sync::Mutex<Option<std::time::Instant>>,
+    matrix_proof: identity_proof::Cache,
 }
 #[derive(Clone)]
 pub struct Service(Arc<Inner>);
@@ -388,7 +349,7 @@ impl Service {
             shared: Default::default(),
             retired: std::sync::atomic::AtomicBool::new(false),
             logout_requested: std::sync::atomic::AtomicBool::new(false),
-            matrix_checked: tokio::sync::Mutex::new(None),
+            matrix_proof: Default::default(),
         }));
         *current = Some(service.clone());
         service.watch_daemon_assignment();
@@ -427,39 +388,7 @@ impl Service {
         Ok(())
     }
     async fn verify_matrix(&self, fresh: bool) -> Result<(), String> {
-        self.check()?;
-        let mut checked = self.0.matrix_checked.lock().await;
-        self.check()?;
-        if !fresh && checked.is_some_and(|t| t.elapsed() < std::time::Duration::from_secs(30)) {
-            return Ok(());
-        }
-        let client = crate::sliding_sync::get_client().ok_or("matrix_sign_in_required")?;
-        let response = tokio::time::timeout(std::time::Duration::from_secs(8), client.whoami())
-            .await
-            .map_err(|_| "matrix_authorization_unavailable")?;
-        self.check()?;
-        match response {
-            Ok(identity) if identity.user_id.as_str() == self.0.owner => {
-                *checked = Some(std::time::Instant::now());
-                Ok(())
-            }
-            Ok(_) => {
-                drop(checked);
-                self.shutdown().await;
-                Err("matrix_account_mismatch".into())
-            }
-            Err(error) => {
-                *checked = None;
-                if crate::session_auth::http_requires_login(&error)
-                {
-                    drop(checked);
-                    self.shutdown().await;
-                    Err("matrix_authorization_required".into())
-                } else {
-                    Err("matrix_authorization_unavailable".into())
-                }
-            }
-        }
+        self.prove_matrix(fresh).await.map(|_| ()).map_err(str::to_owned)
     }
     /// Reads the selected Space/Room through this exact SDK account. Never
     /// joins a Room or grants access based on parent Space membership.
@@ -572,6 +501,10 @@ impl Service {
         self.check()?;
         result
     }
+    fn management_error(&self, error: NativeError) -> String {
+        if error.status == 401 { self.0.matrix_proof.invalidate(); }
+        error.code
+    }
     pub async fn execute(&self, command: Command) -> Result<Value, String> {
         self.check()?;
         if matches!(command, Command::BeginLogin) {
@@ -586,7 +519,7 @@ impl Service {
             else { remote.execute(command).await }
         } else {
             self.native_owner().await?.execute(command).await
-        }.map_err(|e| e.code);
+        }.map_err(|e| self.management_error(e));
         if let Err(e) = self.check() {
             if self.suspend().await.is_err() {
                 return Err("native_owner_drain_required".into());
@@ -730,7 +663,7 @@ impl Service {
             let row=match manager.central(ManagementCommand::SharedApprovalGet{id:id.clone()}).await {
                 Ok(row)=>row,
                 // Older servers have only plaintext approvals.
-                Err(e) if e.status==404=>{let result=manager.central(command).await.map_err(|e|e.code)?;self.check()?;return Ok(result);},
+                Err(e) if e.status==404=>{let result=manager.central(command).await.map_err(|e|self.management_error(e))?;self.check()?;return Ok(result);},
                 Err(e)=>return Err(e.code),
             };
             self.check()?;
@@ -744,7 +677,7 @@ impl Service {
                 self.check()?;
             }
         }
-        let mut result=manager.central(command).await.map_err(|e|e.code)?;self.check()?;
+        let mut result=manager.central(command).await.map_err(|e|self.management_error(e))?;self.check()?;
         if let Some(rows)=result.get_mut("approvals").and_then(Value::as_array_mut) {
             for row in rows {
                 if row["approval"]["request"].get("encrypted").is_none(){continue;}
@@ -764,10 +697,10 @@ impl Service {
         self.verify_matrix(false).await?;
         package.account_epoch = self.0.epoch.checked_add(1).ok_or("matrix_account_changed")?;
         let management = if let Some(remote) = self.remote_client().await? {
-            match until {Some(until)=>remote.management_until(package,until).await,None=>remote.management(package).await}.map_err(|e|e.code)?
+            match until {Some(until)=>remote.management_until(package,until).await,None=>remote.management(package).await}.map_err(|e|self.management_error(e))?
         } else {
-            let native=self.native_owner().await?.management(package).await.map_err(|e|e.code)?;
-            if let Some(until)=until {native.restrict_to_deadline(until).map_err(|e|e.code)?;}
+            let native=self.native_owner().await?.management(package).await.map_err(|e|self.management_error(e))?;
+            if let Some(until)=until {native.restrict_to_deadline(until).map_err(|e|self.management_error(e))?;}
             ::hagency::daemon::bridge::ManagementClient::local(native)
         };
         if let Err(error) = self.check() {
@@ -805,6 +738,7 @@ impl Service {
         Ok(())
     }
     fn retire(&self) {
+        self.0.matrix_proof.invalidate();
         if let Some(remote) = self.0.remote.lock().unwrap_or_else(|p| p.into_inner()).as_ref() { remote.retire(); }
         self.0
             .retired
