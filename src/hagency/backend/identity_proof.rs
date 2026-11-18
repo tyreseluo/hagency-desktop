@@ -1,6 +1,7 @@
 //! In-memory account proof only: never a grant or an execution reservation.
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
+mod recovery;
 
 // Proof TTL is bounded at 30 s independently of token expiry; token validity
 // remains with the SDK/server; terminal auth errors invalidate immediately.
@@ -34,6 +35,14 @@ pub(super) struct Cache {
     state: Mutex<State>,
 }
 impl Cache {
+    fn fence(&self) -> u64 { self.state.lock().unwrap_or_else(|e| e.into_inner()).fence }
+    fn check_fence(&self, fence: u64) -> Result<(), &'static str> {
+        let state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if state.fence != fence {
+            return Err(if state.error.is_some_and(|(error, _)| error == REQUIRED) { REQUIRED } else { UNAVAILABLE });
+        }
+        Ok(())
+    }
     pub fn expire(&self) {
         let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
         state.fence = state.fence.wrapping_add(1);
@@ -84,6 +93,11 @@ impl Cache {
     }
 }
 
+fn validate_identity(owner: &str, device: Option<&str>, key: &Key) -> Result<(), &'static str> {
+    if owner != key.owner || device != Some(key.device.as_str()) { return Err("matrix_account_mismatch"); }
+    Ok(())
+}
+
 impl super::Service {
     fn proof_key(&self, client: &matrix_sdk::Client) -> Result<Key, &'static str> {
         self.check().map_err(|_| "matrix_account_changed")?;
@@ -97,27 +111,36 @@ impl super::Service {
         })
     }
     pub(super) async fn prove_matrix(&self, fresh: bool) -> Result<super::MatrixAccessToken, &'static str> {
-        let client = crate::sliding_sync::get_client().ok_or("matrix_sign_in_required")?;
+        self.check().map_err(|_| "matrix_account_changed")?;
+        let client = crate::sliding_sync::get_client().ok_or("matrix_account_changed")?;
         let key = self.proof_key(&client)?;
+        let fence = self.0.matrix_proof.fence();
         let check = || {
             let current = self.proof_key(&client)?;
+            self.0.matrix_proof.check_fence(fence)?;
             if current != key {
                 let mut rotated = key.clone(); rotated.token = current.token;
                 return Err(if rotated == current { UNAVAILABLE } else { "matrix_account_changed" });
             }
             Ok(())
         };
-        self.0.matrix_proof.prove(key.clone(), fresh, check, || async {
-            let metadata = tokio::time::timeout(Duration::from_secs(8), client.oauth().cached_server_metadata()).await.map_err(|_| UNAVAILABLE)?.map_err(|_| UNAVAILABLE)?;
+        self.0.matrix_proof.prove(key.clone(), fresh, check, || recovery::recover(&check, || async {
+            // One aggregate budget covers cold discovery and typed SDK whoami.
+            // The SDK owns warm metadata caching and OAuth refresh; disable this
+            // request's inner retry loop so the bounded helper is the only one.
+            let metadata = client.oauth().cached_server_metadata().await.map_err(recovery::discovery_error)?;
             check()?;
             if metadata.issuer.as_str() != key.issuer { return Err("unsupported_hagency_issuer"); }
-            let identity = tokio::time::timeout(Duration::from_secs(8), client.whoami()).await.map_err(|_| UNAVAILABLE)?.map_err(|e| if crate::session_auth::http_requires_login(&e) { REQUIRED } else { UNAVAILABLE })?;
+            let identity = client.send(matrix_sdk::ruma::api::client::account::whoami::v3::Request::new())
+                .with_request_config(matrix_sdk::config::RequestConfig::new().disable_retry())
+                .await.map_err(|e| recovery::http_error(&e))?;
             check()?;
-            if identity.user_id.as_str() != key.owner || identity.device_id.as_ref().is_none_or(|d| d.as_str() != key.device) { return Err("matrix_account_mismatch"); }
-            Ok(())
-        }).await?;
+            validate_identity(identity.user_id.as_str(), identity.device_id.as_ref().map(|d| d.as_str()), &key)
+        })).await?;
+        let access_token = client.access_token().ok_or(REQUIRED)?;
         check()?;
-        Ok(super::MatrixAccessToken { access_token: client.access_token().ok_or(REQUIRED)?, client_id: key.client })
+        if blake3::hash(access_token.as_bytes()).as_bytes() != &key.token { return Err(UNAVAILABLE); }
+        Ok(super::MatrixAccessToken { access_token, client_id: key.client })
     }
 }
 

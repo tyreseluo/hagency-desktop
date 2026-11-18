@@ -91,7 +91,7 @@ impl ServerLogin {
             tracing::debug!(stage="owner_adoption_device",elapsed_ms=started.elapsed().as_millis() as u64,"Registering execution device");
             if explicit && (!source.permits_explicit_reenrollment() || !source.consume_explicit_reenrollment()) { return Err("matrix_account_changed"); }
             self.sdk_resume.registering(&binding, user, &token, &self.stopped, replaces.as_deref())?;
-            let (_, device) = register_device(&client, &server, &token, &binding, user).await
+            let (_, device) = register_device(&client, &server, &token, &binding, user, Some(&source)).await
                 .map_err(|_| "native_device_registration_unknown")?;
             self.sdk_resume.registered(&token, &device, &self.stopped)?;
             // A fresh owner needs no replacement permission, but any OAuth

@@ -14,6 +14,22 @@ let record=fn(id,key,count){return {id:id identityKey:key resourceCount:count ru
 let page=fn(rows,next){return {protocol:"hagency-management-v1" accounts:rows account:nil resources:[] nextAfter:next}}
 '''
 CASES = {
+    'transient_proof_failure_is_retryable_without_replacing_saved_command': '''
+H.needs_signin=false
+H.command={service:"hagency.accounts.login" args:{commandId:"original-request" accountId:"login_b"}}
+let original=H.command.to_json()
+A.open_accounts(nil)
+H.callbacks[0]({is_ok:false error:"matrix_authorization_unavailable"})
+assert(!H.busy && !H.needs_signin && H.account_inventory==nil)
+assert(H.notice==A.error_text("matrix_authorization_unavailable"))
+assert(H.notice!=A.error_text("unrecognized_fixture_error"))
+assert(H.command.to_json()==original)
+A.open_accounts(nil)
+assert(H.calls.len()==2)
+H.callbacks[1]({is_ok:true data:page([],nil)})
+assert(!H.busy && H.account_inventory!=nil && H.command.to_json()==original)
+''',
+
     'identity_not_runtime_or_readiness': '''
 let a=record("login_a","identity_one",1) let b=record("login_b","identity_one",2)
 b.readiness="subscription"

@@ -45,6 +45,7 @@ struct Fixture {
     service: Service,
     requests: Arc<AtomicUsize>,
     authorizations: Arc<AtomicUsize>,
+    reject_device: Arc<std::sync::atomic::AtomicBool>,
     revocations: Arc<AtomicUsize>,
     revoke_barrier: Arc<Mutex<Option<Arc<RevokeBarrier>>>>,
     task: tokio::task::JoinHandle<()>,
@@ -86,6 +87,8 @@ impl Fixture {
         let authorizations = Arc::new(AtomicUsize::new(0));
         let count = requests.clone();
         let auth = authorizations.clone();
+        let reject_device = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let rejection = reject_device.clone();
         let revocations = Arc::new(AtomicUsize::new(0));
         let revoked = revocations.clone();
         let revoke_barrier = Arc::new(Mutex::new(None::<Arc<RevokeBarrier>>));
@@ -100,6 +103,7 @@ impl Fixture {
                 let revoked = revoked.clone();
                 let revocation_wait = revocation_wait.clone();
                 let origin = origin.clone();
+                let reject_device = rejection.clone();
                 tokio::spawn(async move {
                     let mut raw = Vec::new();
                     let mut part = [0_u8; 4096];
@@ -177,8 +181,9 @@ impl Fixture {
                         "/hagency/api/v1/projects" => json!({"code":"sign_in_required"}),
                         _ => panic!("unexpected native initialization route"),
                     };
-                    let status = if path == "/hagency/api/v1/projects" {401} else {200};
-                    let body = value.to_string();
+                    let device_rejected = path == "/hagency/api/v1/devices" && reject_device.load(Ordering::Acquire);
+                    let status = if path == "/hagency/api/v1/projects" || device_rejected {401} else {200};
+                    let body = if device_rejected {"fixture terminal response".to_owned()} else {value.to_string()};
                     let _=stream.write_all(format!("HTTP/1.1 {status} Fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len()).as_bytes()).await;
                 });
             }
@@ -188,6 +193,7 @@ impl Fixture {
             service,
             requests,
             authorizations,
+            reject_device,
             revocations,
             revoke_barrier,
             task,
@@ -282,6 +288,7 @@ async fn retired_desktop_cannot_reuse_explicit_signin_permission() {
     f.service.retire();
     assert!(!source.permits_explicit_reenrollment());
     assert!(!source.consume_explicit_reenrollment());
+    assert_eq!(source.access_token().await.err().unwrap().code, "matrix_account_changed");
     assert_eq!(f.authorizations.load(Ordering::Acquire), 0);
     f.stop().await;
 }
@@ -748,5 +755,19 @@ async fn management_401_invalidates_a_cached_proof_without_reusing_it() {
     let error = owner.execute(Command::Projects).await.unwrap_err();
     assert_eq!(error.status, 401);
     assert_eq!(f.service.0.matrix_proof.prove(key, false, || Ok(()), || async { panic!("401-fenced proof must not authorize") }).await, Err("matrix_authorization_required"));
+    f.stop().await;
+}
+
+#[tokio::test]
+async fn initial_device_401_invalidates_proof_even_when_response_is_not_json() {
+    let f = Fixture::new().await;
+    let key = super::identity_proof::Key {
+        epoch: 1, revision: 0, origin: "https://fixture.invalid/".into(), issuer: "https://fixture.invalid/auth/".into(), owner: "@owner:test".into(), device: "fixture".into(), client: "fixture".into(), token: [8; 32],
+    };
+    f.service.0.matrix_proof.prove(key.clone(), false, || Ok(()), || async { Ok(()) }).await.unwrap();
+    f.reject_device.store(true, Ordering::Release);
+    let error = f.open(Source::normal(&f.service)).await.err().unwrap();
+    assert_eq!(error.status, 401);
+    assert_eq!(f.service.0.matrix_proof.prove(key, false, || Ok(()), || async { panic!("registration 401 must fence the proof") }).await, Err("matrix_authorization_required"));
     f.stop().await;
 }

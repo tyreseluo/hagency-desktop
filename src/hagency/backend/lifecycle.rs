@@ -114,6 +114,7 @@ impl Service {
 
     // Existing failure paths retain their error while keeping a failed drain
     // attached. User-initiated logout uses stop_current's checked result.
+    #[cfg(test)]
     pub(super) async fn shutdown(&self) {
         if self.shutdown_checked().await.is_err() {
             makepad_widgets::warning!("Native owner logout requires recovery");

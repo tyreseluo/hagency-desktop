@@ -21,6 +21,7 @@ pub(crate) fn refresh_requires_login(error: &RefreshTokenError) -> bool {
     }
 }
 pub(crate) fn http_requires_login(error: &HttpError) -> bool {
+    if let HttpError::Cached(error) = error { return http_requires_login(error); }
     use matrix_sdk::ruma::api::error::ErrorKind;
     error.as_client_api_error().is_some_and(|error| error.status_code.as_u16() == 401) || matches!(
         error.client_api_error_kind(),

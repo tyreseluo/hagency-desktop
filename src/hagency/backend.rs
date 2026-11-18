@@ -738,11 +738,11 @@ impl Service {
         Ok(())
     }
     fn retire(&self) {
-        self.0.matrix_proof.invalidate();
-        if let Some(remote) = self.0.remote.lock().unwrap_or_else(|p| p.into_inner()).as_ref() { remote.retire(); }
         self.0
             .retired
             .store(true, std::sync::atomic::Ordering::Release);
+        self.0.matrix_proof.invalidate();
+        if let Some(remote) = self.0.remote.lock().unwrap_or_else(|p| p.into_inner()).as_ref() { remote.retire(); }
         #[cfg(feature = "resource-adoption")]
         self.0.allocations.retire();
         #[cfg(feature = "shared-execution")]

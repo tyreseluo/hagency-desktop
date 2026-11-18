@@ -1,7 +1,7 @@
 use super::*;
 use std::sync::{Arc, atomic::{AtomicBool, AtomicUsize, Ordering}};
 
-fn key() -> Key {
+pub(super) fn key() -> Key {
     Key { epoch: 1, revision: 1, origin: "https://fixture.invalid/".into(), issuer: "https://fixture.invalid/auth/".into(), owner: "@fixture:invalid".into(), device: "fixture-device".into(), client: "fixture-client".into(), token: [1; 32] }
 }
 
@@ -45,7 +45,7 @@ async fn every_identity_dimension_and_token_rotation_force_a_new_proof() {
 async fn account_switch_while_awaiting_whoami_cannot_publish_old_proof() {
     let cache = Cache::default(); let live = AtomicBool::new(true);
     let result = cache.prove(key(), false, || if live.load(Ordering::SeqCst) { Ok(()) } else { Err("matrix_account_changed") }, || async {
-        live.store(false, Ordering::SeqCst); Ok(())
+        cache.invalidate(); live.store(false, Ordering::SeqCst); Ok(())
     }).await;
     assert_eq!(result, Err("matrix_account_changed"));
     assert!(cache.state.lock().unwrap().until.is_none());
@@ -93,4 +93,13 @@ async fn explicit_refresh_invalidates_even_if_sdk_keeps_the_same_token() {
     cache.prove(key(), false, || Ok(()), || async { Ok(()) }).await.unwrap();
     cache.expire();
     assert_eq!(cache.prove(key(), false, || Ok(()), || async { Err(UNAVAILABLE) }).await, Err(UNAVAILABLE));
+}
+
+#[test]
+fn both_owner_and_device_must_match_in_the_shared_proof_path() {
+    let key = key();
+    assert_eq!(validate_identity(&key.owner, Some(&key.device), &key), Ok(()));
+    assert_eq!(validate_identity("@other:invalid", Some(&key.device), &key), Err("matrix_account_mismatch"));
+    assert_eq!(validate_identity(&key.owner, Some("other-device"), &key), Err("matrix_account_mismatch"));
+    assert_eq!(validate_identity(&key.owner, None, &key), Err("matrix_account_mismatch"));
 }

@@ -1421,6 +1421,7 @@ async fn finish(req: &mut Request, depot: &Depot) -> Result<(String, Value), &'s
             session_token,
             &pending.binding,
             identity["userId"].as_str().unwrap(),
+            None,
         )
         .await;
         let (status, device_token) = match result {
@@ -1460,8 +1461,9 @@ async fn register_device(
     token: &str,
     binding: &Binding,
     user_id: &str,
+    source: Option<&std::sync::Arc<dyn super::native::MatrixTokenSource>>,
 ) -> Result<(Value, AuthorizedDevice), &'static str> {
-    let value = response(
+    let value = sdk_response(
         client
             .post(server.join("/hagency/api/v1/devices").unwrap())
             .bearer_auth(token)
@@ -1469,6 +1471,7 @@ async fn register_device(
             .send()
             .await
             .map_err(|_| "server_unavailable")?,
+        source,
     )
     .await?;
     let device = value["deviceId"]
