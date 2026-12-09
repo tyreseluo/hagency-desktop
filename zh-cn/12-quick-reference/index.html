@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>12 · 常见场景速查与快捷键参考 — Hagency 使用与部署文档</title><meta name="description" content="汇总常见任务直达路径对照表、桌面端快捷键、聊天室斜杠命令与中英文核心术语表。"><meta name="theme-color" content="#0a0a0f"><meta name="color-scheme" content="dark light"><link rel="icon" type="image/svg+xml" href="/hagency-desktop/brand/hagency-mark.svg"><link rel="canonical" href="https://tyreseluo.github.io/hagency-desktop/zh-cn/12-quick-reference/"><link rel="alternate" hreflang="zh-CN" href="https://tyreseluo.github.io/hagency-desktop/zh-cn/12-quick-reference/"><link rel="alternate" hreflang="en" href="https://tyreseluo.github.io/hagency-desktop/en/12-quick-reference/"><link rel="preload" href="/hagency-desktop/fonts/GeistVF.woff2" as="font" type="font/woff2" crossorigin><style>
+        @font-face{font-family:Geist;src:url('/hagency-desktop/fonts/GeistVF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+        @font-face{font-family:'Geist Mono';src:url('/hagency-desktop/fonts/GeistMonoVF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+      </style><script>
+      try {
+        const selected = localStorage.getItem('hagency-theme');
+        document.documentElement.dataset.theme =
+          selected === 'light' || selected === 'dark'
+            ? selected
+            : matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script><link rel="stylesheet" href="/hagency-desktop/_astro/BookSidebar.BMFqW8ts.css"></head><body><a href="#main" class="skip-link">跳转到正文</a><header class="site-header"><div class="brand-group"><a class="brand" href="/hagency-desktop/zh-cn/" aria-label="Hagency Desktop 手册概览"><svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true" class="brand-mark"><path d="M9 9v22M31 9v22M9 20h22M9 9l22 22M31 9 9 31" stroke="currentColor" stroke-width="1.2"></path><circle cx="9" cy="9" r="3" fill="currentColor"></circle><circle cx="31" cy="9" r="3" fill="currentColor"></circle><circle cx="9" cy="31" r="3" fill="currentColor"></circle><circle cx="31" cy="31" r="3" fill="currentColor"></circle><circle cx="20" cy="20" r="4" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"></circle></svg><span>hagency<span class="brand-period">.</span></span></a><span class="brand-slash" aria-hidden="true">/</span><a class="brand-sub" href="/hagency-desktop/zh-cn/">使用与部署文档</a></div><div class="header-right"><button class="header-search search-open" type="button" aria-label="搜索文档"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5"></path></svg><span>搜索部署、场景或排障…</span><kbd>⌘K</kbd></button><nav class="desktop-nav" aria-label="文档导航"><a href="/hagency-desktop/zh-cn/02-deploy-server/">部署指南</a><a href="/hagency-desktop/zh-cn/05-create-first-agent/">使用入门</a><a class="current" href="/hagency-desktop/zh-cn/12-quick-reference/">速查表</a><a class="nav-external" href="https://hagency.org/" target="_blank" rel="noopener noreferrer"><span>官网</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M10 3H3v18h18v-7"></path></svg></a><a class="nav-external" href="https://github.com/hagency-org/hagency-desktop" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M10 3H3v18h18v-7"></path></svg></a></nav><span class="header-divider"></span><a data-language-switch class="language-switch" href="/hagency-desktop/en/12-quick-reference/" lang="en" aria-label="切换到英文">EN</a><button class="icon-button theme-toggle" type="button" aria-label="切换明暗主题"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="theme-sun" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class="theme-moon" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3 9 9 0 1 0 21 13.5Z"></path></svg></button><button class="icon-button mobile-toggle" type="button" aria-controls="mobile-drawer" aria-expanded="false" aria-label="打开文档目录"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></header><nav id="mobile-drawer" class="mobile-drawer" hidden aria-label="章节目录"><div class="mobile-drawer-nav"><a href="/hagency-desktop/zh-cn/">文档首页</a><a href="/hagency-desktop/zh-cn/02-deploy-server/">部署指南</a><a href="/hagency-desktop/zh-cn/05-create-first-agent/">使用入门</a><a href="/hagency-desktop/zh-cn/12-quick-reference/">速查表</a><a href="https://hagency.org/" target="_blank" rel="noopener noreferrer">官网 ↗</a><a href="https://github.com/hagency-org/hagency-desktop" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="sidebar-part teal"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>01 · 部署指南</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/01-overview/"><span class="sidebar-num">01</span><span>认识 Hagency Desktop</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/02-deploy-server/"><span class="sidebar-num">02</span><span>部署 Hagency Server（自托管）</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/03-install-and-signin/"><span class="sidebar-num">03</span><span>安装、登录与多账号管理</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/04-local-hosting-and-clis/"><span class="sidebar-num">04</span><span>开启本机托管与接入 4 大编程 CLI</span></a></li></ul></div><div class="sidebar-part blue"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>02 · 核心使用</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/05-create-first-agent/"><span class="sidebar-num">05</span><span>创建你的第一个个人 Agent</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/06-projects-spaces-rooms/"><span class="sidebar-num">06</span><span>创建 Agent 空间、讨论房间与共享项目目录</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/07-quotas-permissions-approvals/"><span class="sidebar-num">07</span><span>额度控制、权限边界与人工审批</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/08-daily-agent-collaboration/"><span class="sidebar-num">08</span><span>与 Agent 高效协作：运行控制、定时提醒与成果交付</span></a></li></ul></div><div class="sidebar-part amber"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>03 · 团队实战与资源池</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/09-multi-agent-team-scenario/"><span class="sidebar-num">09</span><span>实战案例：5 个 Agent 协作完成完整研发项目</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/10-resource-pools/"><span class="sidebar-num">10</span><span>共享资源池：发布算力与跨人申请</span></a></li></ul></div><div class="sidebar-part teal"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>04 · 运维排障与速查</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/11-lifecycle-recovery-troubleshooting/"><span class="sidebar-num">11</span><span>生命周期管理、中断恢复与排障指南</span></a></li><li><a class="sidebar-link active" href="/hagency-desktop/zh-cn/12-quick-reference/"><span class="sidebar-num">12</span><span>常见场景速查与快捷键参考</span></a></li></ul></div></nav><main id="main"><div class="book-shell book-shell-doc"><aside class="book-sidebar" aria-label="文档目录"><div class="sidebar-home"><a class="sidebar-link sidebar-home-link" href="/hagency-desktop/zh-cn/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M12 5C7 2 3 3 2 4v16c3-2 6-2 10 0 4-2 7-2 10 0V4c-1-1-5-2-10 1ZM12 5v15"></path></svg><span>文档首页</span></a></div><div class="sidebar-part teal"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>部署指南</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/01-overview/"><span class="sidebar-num">01</span><span>认识 Hagency Desktop</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/02-deploy-server/"><span class="sidebar-num">02</span><span>部署 Hagency Server（自托管）</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/03-install-and-signin/"><span class="sidebar-num">03</span><span>安装、登录与多账号管理</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/04-local-hosting-and-clis/"><span class="sidebar-num">04</span><span>开启本机托管与接入 4 大编程 CLI</span></a></li></ul></div><div class="sidebar-part blue"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>核心使用</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/05-create-first-agent/"><span class="sidebar-num">05</span><span>创建你的第一个个人 Agent</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/06-projects-spaces-rooms/"><span class="sidebar-num">06</span><span>创建 Agent 空间、讨论房间与共享项目目录</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/07-quotas-permissions-approvals/"><span class="sidebar-num">07</span><span>额度控制、权限边界与人工审批</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/08-daily-agent-collaboration/"><span class="sidebar-num">08</span><span>与 Agent 高效协作：运行控制、定时提醒与成果交付</span></a></li></ul></div><div class="sidebar-part amber"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>团队实战与资源池</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/09-multi-agent-team-scenario/"><span class="sidebar-num">09</span><span>实战案例：5 个 Agent 协作完成完整研发项目</span></a></li><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/10-resource-pools/"><span class="sidebar-num">10</span><span>共享资源池：发布算力与跨人申请</span></a></li></ul></div><div class="sidebar-part teal"><div class="sidebar-part-title"><span class="sidebar-part-dot"></span><span>运维排障与速查</span></div><ul class="sidebar-list"><li><a class="sidebar-link" href="/hagency-desktop/zh-cn/11-lifecycle-recovery-troubleshooting/"><span class="sidebar-num">11</span><span>生命周期管理、中断恢复与排障指南</span></a></li><li><a class="sidebar-link active" href="/hagency-desktop/zh-cn/12-quick-reference/" aria-current="page"><span class="sidebar-num">12</span><span>常见场景速查与快捷键参考</span></a></li></ul></div></aside><article class="book-main"><header class="chapter-doc-header teal"><div class="breadcrumb"><a href="/hagency-desktop/zh-cn/">使用与部署文档</a><span>/</span><span style="color: var(--accent)">PART 04 · 运维排障与速查 · 第 12 章</span></div><h1>常见场景速查与快捷键参考</h1><p class="chapter-lead">忘记某个入口在哪、某个斜杠命令怎么拼、或者中英文术语怎么对应？一页直接查到。</p><div class="chapter-meta"><span>5 分钟</span><span>·</span><span>v0.5.0-rc.22</span><span class="tag-chip">速查表</span><span class="tag-chip">快捷键</span><span class="tag-chip">斜杠命令</span><span class="tag-chip">术语对照</span></div></header><section id="flow-overview" class="chapter-flow-section"><div class="chapter-flow-bar"><span class="eyebrow">流程图总览</span><span class="chapter-flow-note">点击节点或连线可查看界面入口、命令与要点；流程图下方为完整操作步骤与说明。</span></div><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).only=e;window.dispatchEvent(new Event("astro:only"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!="symbol"?s+"":s,c);var E=new Set(["__proto__","constructor","prototype"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(t)),5:t=>new Set(c(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in a?a[p](e):void 0},c=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let r=this.querySelectorAll("astro-slot"),n={},d=this.querySelectorAll("template[data-astro-template]");for(let o of d){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of r){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let i=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(i+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${i}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),r.disconnect(),this.childrenConnectedCallback()},r=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});r.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let r=new URL(e,document.baseURI);return r.searchParams.set("astro-retry",Date.now().toString()),r.toString()}async importWithRetry(e){try{return await import(e)}catch(r){return await new Promise(n=>setTimeout(n,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let r=this.getAttribute("component-url"),n=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:r}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${r}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),r=this.getAttribute("client");if(Astro[r]===void 0){window.addEventListener(`astro:${r}`,()=>this.start(),{once:!0});return}try{await Astro[r](async()=>{let n=this.getAttribute("renderer-url");try{let[d,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),n?this.importWithRetry(n):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=d;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=d[h]}return this.hydrator=u,this.hydrate}catch(d){return this.handleHydrationError(d),()=>{}}},e,this)}catch(n){this.handleHydrationError(n)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="14lgd2" component-url="/hagency-desktop/_astro/ScenarioFlow.B8tjnyH4.js" component-export="default" renderer-url="/hagency-desktop/_astro/client.C2IpScNN.js" props="{&quot;lang&quot;:[0,&quot;zh-cn&quot;],&quot;views&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;map&quot;],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Quick Navigation Map — “Where Do I Click?”&quot;],&quot;zh-cn&quot;:[0,&quot;高频入口速查导航图&quot;]}],&quot;subtitle&quot;:[0,{&quot;en&quot;:[0,&quot;Click any goal node to see the exact Desktop menu path and keyboard shortcut.&quot;],&quot;zh-cn&quot;:[0,&quot;忘记某个功能藏在哪？点击对应目标节点，直接查看桌面端入口路径与快捷键。&quot;]}],&quot;initial&quot;:[0,&quot;q-agent&quot;],&quot;height&quot;:[0,460],&quot;nodes&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;q-agent&quot;],&quot;x&quot;:[0,0],&quot;y&quot;:[0,20],&quot;color&quot;:[0,&quot;teal&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;PERSONAL AGENT&quot;],&quot;zh-cn&quot;:[0,&quot;创建与私聊&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Create / Chat with Agent&quot;],&quot;zh-cn&quot;:[0,&quot;新建个人 Agent 与打开私聊&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;Agent → My Agents → + Local Agent&quot;],&quot;zh-cn&quot;:[0,&quot;私聊无需 @ · 10秒查模型与服务&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Create personal Agents without a Project, open private chat, or edit model/workspace.&quot;],&quot;zh-cn&quot;:[0,&quot;无需先建项目即可创建本地 Agent、打开主人私聊或修改模型与工作目录。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Agent → My Agents → Add Local Agent / Agent detail&quot;],&quot;zh-cn&quot;:[0,&quot;Agent → 我的 Agent → 添加本地 Agent / 详情&quot;]}],&quot;linkSlug&quot;:[0,&quot;05-create-first-agent&quot;]}],[0,{&quot;id&quot;:[0,&quot;q-space&quot;],&quot;x&quot;:[0,345],&quot;y&quot;:[0,20],&quot;color&quot;:[0,&quot;amber&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;TEAM SPACE&quot;],&quot;zh-cn&quot;:[0,&quot;团队空间与目录&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Create Shared-Folder Project&quot;],&quot;zh-cn&quot;:[0,&quot;建带共享文件夹的团队项目&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;+ → Agent space → Shared folder&quot;],&quot;zh-cn&quot;:[0,&quot;建空间时开启 · 聊天信息添加 Agent&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Create an Agent Space with Shared project folder enabled, add discussion Rooms, and bind existing Agents.&quot;],&quot;zh-cn&quot;:[0,&quot;用 + 向导新建 Agent 空间并同步开启共享文件夹，建立房间后从聊天信息或 Agent 详情绑定 Agent。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Chat + → Create a space or room… → Agent space&quot;],&quot;zh-cn&quot;:[0,&quot;聊天 + → 创建空间或聊天室… → Agent 空间&quot;]}],&quot;linkSlug&quot;:[0,&quot;06-projects-spaces-rooms&quot;]}],[0,{&quot;id&quot;:[0,&quot;q-policy&quot;],&quot;x&quot;:[0,690],&quot;y&quot;:[0,20],&quot;color&quot;:[0,&quot;blue&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;LIMITS &amp; APPROVAL&quot;],&quot;zh-cn&quot;:[0,&quot;额度与审批&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Caps, Tool Policy &amp; Approvals&quot;],&quot;zh-cn&quot;:[0,&quot;设限额、改工具策略与审批&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;Agent → Limits / Service&quot;],&quot;zh-cn&quot;:[0,&quot;审批每 3s 刷新 · 红点每 10s 轮询&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Set Entire Agent / Room / Member limits and review pending tool or request cards.&quot;],&quot;zh-cn&quot;:[0,&quot;在「限制」按三层设限额和工具策略，在聊天卡片或「服务运行 → 待审批请求」处理审批。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Agent detail → Limits · Service → Pending approvals&quot;],&quot;zh-cn&quot;:[0,&quot;Agent 详情 → 限制 · 服务运行 → 待审批请求&quot;]}],&quot;linkSlug&quot;:[0,&quot;07-quotas-permissions-approvals&quot;]}],[0,{&quot;id&quot;:[0,&quot;q-pool&quot;],&quot;x&quot;:[0,0],&quot;y&quot;:[0,225],&quot;color&quot;:[0,&quot;teal&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;RESOURCE POOLS&quot;],&quot;zh-cn&quot;:[0,&quot;共享资源池&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Publish or Apply to Pools&quot;],&quot;zh-cn&quot;:[0,&quot;发布资源池或向队友申请&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;Owner → Coding Agents · Manager → Pools&quot;],&quot;zh-cn&quot;:[0,&quot;内联搜人加白名单 · 管理员审批准入&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Switch role menu ▾ to Resource Owner to publish, Server Admin to admit, or Agent manager to apply.&quot;],&quot;zh-cn&quot;:[0,&quot;通过右上角角色下拉切换：资源方建池发布、管理员准入、申请者在资源池提交申请。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Agent → role menu ▾ → Owner / Admin / Applicant&quot;],&quot;zh-cn&quot;:[0,&quot;Agent → 角色下拉 ▾ → 资源方 / 管理员 / 申请者&quot;]}],&quot;linkSlug&quot;:[0,&quot;10-resource-pools&quot;]}],[0,{&quot;id&quot;:[0,&quot;q-acct&quot;],&quot;x&quot;:[0,345],&quot;y&quot;:[0,225],&quot;color&quot;:[0,&quot;blue&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;SETTINGS &amp; E2EE&quot;],&quot;zh-cn&quot;:[0,&quot;账号、缩放与加密&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Accounts, Zoom &amp; Recovery&quot;],&quot;zh-cn&quot;:[0,&quot;多账号、缩放与加密恢复密钥&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;Cmd/Ctrl + = / - / 0 · Settings&quot;],&quot;zh-cn&quot;:[0,&quot;备份恢复密钥 · 隐私系统通知&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Switch saved accounts, back up E2EE recovery keys, adjust UI zoom, and toggle Light/Dark/Violet theme.&quot;],&quot;zh-cn&quot;:[0,&quot;在设置中管理已保存账号、端到端加密恢复密钥、界面缩放快捷键与深浅/紫色主题。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Settings → Account / Preferences&quot;],&quot;zh-cn&quot;:[0,&quot;设置 → 账号 / 偏好设置&quot;]}],&quot;linkSlug&quot;:[0,&quot;03-install-and-signin&quot;]}],[0,{&quot;id&quot;:[0,&quot;q-chat&quot;],&quot;x&quot;:[0,690],&quot;y&quot;:[0,225],&quot;color&quot;:[0,&quot;amber&quot;],&quot;badge&quot;:[0,{&quot;en&quot;:[0,&quot;CHAT POWER-UPS&quot;],&quot;zh-cn&quot;:[0,&quot;聊天高效操作&quot;]}],&quot;title&quot;:[0,{&quot;en&quot;:[0,&quot;Shortcuts, /Commands &amp; Export&quot;],&quot;zh-cn&quot;:[0,&quot;快捷键、斜杠命令与导出&quot;]}],&quot;hint&quot;:[0,{&quot;en&quot;:[0,&quot;@ mention · ↑ edit · Copy/MD/PDF&quot;],&quot;zh-cn&quot;:[0,&quot;/dm /invite /nick /spoiler /leave&quot;]}],&quot;summary&quot;:[0,{&quot;en&quot;:[0,&quot;Use @ for real mentions, # for rooms, ↑ to edit last message, / for slash commands, and answer bar for Copy / Forward / MD / PDF.&quot;],&quot;zh-cn&quot;:[0,&quot;用 @ 唤起真实提及、# 补全房间、↑ 编辑上条消息、/ 调用内置命令，回答下方一键复制/转发/导出 MD 或 PDF。&quot;]}],&quot;entry&quot;:[0,{&quot;en&quot;:[0,&quot;Room composer · Answer action bar&quot;],&quot;zh-cn&quot;:[0,&quot;房间输入栏 · Agent 回答底部操作栏&quot;]}],&quot;linkSlug&quot;:[0,&quot;08-daily-agent-collaboration&quot;]}]]],&quot;edges&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;q1&quot;],&quot;from&quot;:[0,&quot;q-agent&quot;],&quot;to&quot;:[0,&quot;q-space&quot;],&quot;label&quot;:[0,{&quot;en&quot;:[0,&quot;Add team&quot;],&quot;zh-cn&quot;:[0,&quot;升级协作&quot;]}]}],[0,{&quot;id&quot;:[0,&quot;q2&quot;],&quot;from&quot;:[0,&quot;q-space&quot;],&quot;to&quot;:[0,&quot;q-policy&quot;],&quot;label&quot;:[0,{&quot;en&quot;:[0,&quot;Set rules&quot;],&quot;zh-cn&quot;:[0,&quot;加护栏&quot;]}]}],[0,{&quot;id&quot;:[0,&quot;q3&quot;],&quot;from&quot;:[0,&quot;q-agent&quot;],&quot;to&quot;:[0,&quot;q-pool&quot;],&quot;label&quot;:[0,{&quot;en&quot;:[0,&quot;Share CLI&quot;],&quot;zh-cn&quot;:[0,&quot;共享算力&quot;]}],&quot;dashed&quot;:[0,true]}],[0,{&quot;id&quot;:[0,&quot;q4&quot;],&quot;from&quot;:[0,&quot;q-acct&quot;],&quot;to&quot;:[0,&quot;q-agent&quot;],&quot;label&quot;:[0,{&quot;en&quot;:[0,&quot;Account ready&quot;],&quot;zh-cn&quot;:[0,&quot;账号就绪&quot;]}],&quot;dashed&quot;:[0,true]}],[0,{&quot;id&quot;:[0,&quot;q5&quot;],&quot;from&quot;:[0,&quot;q-policy&quot;],&quot;to&quot;:[0,&quot;q-chat&quot;],&quot;label&quot;:[0,{&quot;en&quot;:[0,&quot;Daily work&quot;],&quot;zh-cn&quot;:[0,&quot;日常协作&quot;]}]}]]]}]]],&quot;flowId&quot;:[0,&quot;12-quick-reference&quot;]}" ssr client="only" opts="{&quot;name&quot;:&quot;ScenarioFlow&quot;,&quot;value&quot;:&quot;react&quot;}" await-children><div class="flow-fallback" data-flow-fallback="12-quick-reference"><p>交互式流程图需要启用 JavaScript，以下为本流程核心步骤：</p><ol><li><strong>新建个人 Agent 与打开私聊</strong> — 私聊无需 @ · 10秒查模型与服务</li><li><strong>建带共享文件夹的团队项目</strong> — 建空间时开启 · 聊天信息添加 Agent</li><li><strong>设限额、改工具策略与审批</strong> — 审批每 3s 刷新 · 红点每 10s 轮询</li><li><strong>发布资源池或向队友申请</strong> — 内联搜人加白名单 · 管理员审批准入</li><li><strong>多账号、缩放与加密恢复密钥</strong> — 备份恢复密钥 · 隐私系统通知</li><li><strong>快捷键、斜杠命令与导出</strong> — /dm /invite /nick /spoiler /leave</li></ol></div><template data-astro-template="fallback"><div class="flow-fallback" data-flow-fallback="12-quick-reference"><p>交互式流程图需要启用 JavaScript，以下为本流程核心步骤：</p><ol><li><strong>新建个人 Agent 与打开私聊</strong> — 私聊无需 @ · 10秒查模型与服务</li><li><strong>建带共享文件夹的团队项目</strong> — 建空间时开启 · 聊天信息添加 Agent</li><li><strong>设限额、改工具策略与审批</strong> — 审批每 3s 刷新 · 红点每 10s 轮询</li><li><strong>发布资源池或向队友申请</strong> — 内联搜人加白名单 · 管理员审批准入</li><li><strong>多账号、缩放与加密恢复密钥</strong> — 备份恢复密钥 · 隐私系统通知</li><li><strong>快捷键、斜杠命令与导出</strong> — /dm /invite /nick /spoiler /leave</li></ol></div></template><!--astro:end--></astro-island></section><div class="prose chapter-prose" data-copy="复制" data-copied="已复制"><p>把这一页加进书签，日常使用 Hagency Desktop 时随查随用。</p>
+<h2 id="1-常见任务直达路径">1. 常见任务直达路径</h2>
+<table>
+<thead>
+<tr>
+<th>我想做什么</th>
+<th>桌面端入口路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检查本机是否已托管当前账号 / 启动后台服务</td>
+<td>侧边栏 <strong>Agent</strong> → 右上角 <strong>Hosting / 资源托管</strong></td>
+</tr>
+<tr>
+<td>创建一个新的个人本地 Agent</td>
+<td><strong>Agent → Agent 管理者 → 我的 Agent → 添加本地 Agent → 新建本地 Agent</strong></td>
+</tr>
+<tr>
+<td>打开某个 Agent 的主人私聊</td>
+<td><strong>Agent → 我的 Agent → 点开 Agent → Agent 标签 → 打开私聊（Open private chat）</strong></td>
+</tr>
+<tr>
+<td>修改模型、推理强度、联网搜索或工作目录</td>
+<td><strong>Agent 详情 → 模型与资源（Model &amp; resources）</strong>（保存后重启服务生效）</td>
+</tr>
+<tr>
+<td>给某个房间或某个成员单独设 Token 上限</td>
+<td><strong>Agent 详情 → 限制（Usage &amp; limits）</strong> → 选择「某个 Room」或「Room 中的某个成员」</td>
+</tr>
+<tr>
+<td>开启或关闭「逐个工具询问 / 完全信任」</td>
+<td><strong>Agent 详情 → 限制（Usage &amp; limits）</strong> → 高风险工具策略</td>
+</tr>
+<tr>
+<td>审批挂起的请求或工具调用</td>
+<td>聊天内审批卡，或 <strong>Agent 详情 → 服务运行（Service）→ 待审批请求</strong></td>
+</tr>
+<tr>
+<td>新建一个带共享项目文件夹的团队项目</td>
+<td>聊天列表 <strong><code>+</code> → 创建空间或聊天室… → Agent 空间</strong>（创建时勾选共享项目文件夹）</td>
+</tr>
+<tr>
+<td>把已有 Agent 加进讨论房间</td>
+<td>房间右上角 <strong>聊天信息 → 成员 → 添加 Agent</strong>，或 <strong>Agent 详情 → 添加房间绑定</strong></td>
+</tr>
+<tr>
+<td>开启多人房间「同一话题内自动回复」</td>
+<td><strong>Agent 详情 → Agent → 高级房间设置 → Room 回复方式</strong></td>
+</tr>
+<tr>
+<td>把本机 CLI 额度发布成共享资源池</td>
+<td><strong>Agent → 角色下拉 → 资源 Owner → 编码智能体</strong> → 创建并在 <strong>资源池详情</strong> 发布</td>
+</tr>
+<tr>
+<td>申请使用队友共享的资源池</td>
+<td><strong>Agent → Agent 管理者 → 资源池 → 申请 Agent</strong></td>
+</tr>
+<tr>
+<td>审批外部资源池接入服务器（管理员）</td>
+<td><strong>Agent → 角色下拉 → 服务器 Admin → 审批</strong></td>
+</tr>
+<tr>
+<td>把 Agent 面板弹成独立窗口 / 放回主窗口</td>
+<td>Agent 面板顶栏右侧 <strong>弹出图标</strong> / 独立窗口顶栏 <strong>放回主窗口（Dock back）</strong></td>
+</tr>
+<tr>
+<td>切换账号或添加第二个账号</td>
+<td><strong>设置（Settings）→ 账号（Account）→ 已保存账号（Saved Accounts）</strong></td>
+</tr>
+<tr>
+<td>备份或恢复端到端加密密钥</td>
+<td><strong>设置 → 账号 → 加密与恢复（Encryption and recovery）</strong></td>
+</tr>
+<tr>
+<td>导出 Agent 回答为 Markdown 或 PDF</td>
+<td>点击 Agent 回答下方的 <strong>Copy / Forward / MD / PDF</strong> 操作栏</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-桌面端快捷键">2. 桌面端快捷键</h2>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cmd/Ctrl + =</code></td>
+<td>放大界面缩放比例</td>
+</tr>
+<tr>
+<td><code>Cmd/Ctrl + -</code></td>
+<td>缩小界面缩放比例</td>
+</tr>
+<tr>
+<td><code>Cmd/Ctrl + 0</code></td>
+<td>将界面缩放重置为 <code>100%</code></td>
+</tr>
+<tr>
+<td><code>Enter</code> / <code>Cmd+Enter</code></td>
+<td>发送消息（跟随 <strong>偏好设置</strong> 中的发送快捷键选项）</td>
+</tr>
+<tr>
+<td><code>↑</code>（输入栏为空时）</td>
+<td>快速编辑自己发送的上一条消息</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>在输入栏唤起真实成员与 Agent 提及补全列表</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>在输入栏唤起房间补全列表</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>关闭浮动下拉菜单、提示气泡、弹窗或多数原生确认页</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>在原生确认页按钮和滑块之间切换焦点（滑块聚焦后支持方向键及 <code>Home</code> / <code>End</code>）</td>
+</tr>
+<tr>
+<td><code>Shift + 点击</code></td>
+<td>收到邀请确认弹窗时按住可跳过二次确认</td>
+</tr>
+<tr>
+<td><code>Cmd/Ctrl + K</code>（本手册内）</td>
+<td>打开全书快速搜索弹窗</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-聊天室斜杠命令">3. 聊天室斜杠命令</h2>
+<p>在房间输入栏以 <code>/</code> 开头即可使用内置命令；如果要发送字面上的斜杠，请用 <code>//</code> 开头：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dm @user:server</code></td>
+<td>发起或打开与指定用户的私聊</td>
+</tr>
+<tr>
+<td><code>/invite @user:server</code></td>
+<td>邀请用户加入当前房间</td>
+</tr>
+<tr>
+<td><code>/whois @user:server</code></td>
+<td>查看用户会话信息</td>
+</tr>
+<tr>
+<td><code>/nick &lt;新昵称&gt;</code></td>
+<td>修改自己在当前房间的显示昵称</td>
+</tr>
+<tr>
+<td><code>/me &lt;动作&gt;</code></td>
+<td>发送第三人称动作消息</td>
+</tr>
+<tr>
+<td><code>/notice &lt;内容&gt;</code></td>
+<td>发送通知样式消息</td>
+</tr>
+<tr>
+<td><code>/spoiler &lt;内容&gt;</code></td>
+<td>发送点击后才显示的剧透折叠文本</td>
+</tr>
+<tr>
+<td><code>/plain &lt;内容&gt;</code> / <code>/html &lt;内容&gt;</code></td>
+<td>按纯文本或 HTML 形式发送消息</td>
+</tr>
+<tr>
+<td><code>/block @user:server</code> / <code>/unblock @user:server</code></td>
+<td>屏蔽或解除屏蔽指定用户</td>
+</tr>
+<tr>
+<td><code>/leave</code></td>
+<td>离开当前房间</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-核心术语中英文对照表">4. 核心术语中英文对照表</h2>
+<p>由于客户端界面同时提供中英文并处于持续完善中，对照下表可以快速对应文档和界面控件：</p>
+<table>
+<thead>
+<tr>
+<th>中文称呼</th>
+<th>英文原文 / 界面文案</th>
+<th>含义说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 空间 / 项目</td>
+<td>Agent space / Project</td>
+<td>绑定到 Hagency 项目的 Matrix Space，可关联共享项目文件夹</td>
+</tr>
+<tr>
+<td>讨论房间</td>
+<td>Discussion Room</td>
+<td>空间下的实际聊天会话，拥有独立的成员与端到端加密设置</td>
+</tr>
+<tr>
+<td>本地 Agent</td>
+<td>Local Agent</td>
+<td>由你自己在当前电脑托管运行的个人 Agent</td>
+</tr>
+<tr>
+<td>资源池</td>
+<td>Resource Pool</td>
+<td>资源所有者对外共享的本机模型容量与周期额度</td>
+</tr>
+<tr>
+<td>资源托管</td>
+<td>Hosting</td>
+<td>在本机运行 <code>owner-daemon</code> 后台守护进程以承接 Agent 执行</td>
+</tr>
+<tr>
+<td>Agent 管理者 / 申请者</td>
+<td>Agent manager / Applicant</td>
+<td>使用本地 Agent 与申请资源池 Agent 的工作台视角</td>
+</tr>
+<tr>
+<td>资源所有者 / 资源方</td>
+<td>Resource Owner</td>
+<td>发布资源池、设置白名单与审批外部申请的工作台视角</td>
+</tr>
+<tr>
+<td>服务器管理员</td>
+<td>Server Admin</td>
+<td>审核资源池准入与查看服务器连接的工作台视角</td>
+</tr>
+<tr>
+<td>主人私聊</td>
+<td>Owner private chat</td>
+<td>创建本地 Agent 时自动建立的一对一私密房间（无需 <code>@</code>）</td>
+</tr>
+<tr>
+<td>运行控制卡</td>
+<td>Run card</td>
+<td>任务进行中用于查看状态、追加指令或平滑停止的交互卡片</td>
+</tr>
+<tr>
+<td>权限审批卡</td>
+<td>Permission / Approval card</td>
+<td>主人对高风险工具或请求作出「允许一次 / 会话允许 / 拒绝」的结构化卡片</td>
+</tr>
+<tr>
+<td>先用后计费账本</td>
+<td>Postpaid ledger</td>
+<td>启动前检额、任务后按实测用量（含缓存读取）结算的本地账本</td>
+</tr>
+<tr>
+<td>永久停用 / 退役</td>
+<td>Retire permanently</td>
+<td>永久停止 Agent 服务并退出房间，保留 Matrix 身份作历史审计</td>
+</tr>
+<tr>
+<td>未完成请求恢复</td>
+<td>Resume original request</td>
+<td>写操作结果不明时沿用原 <code>commandId</code> 幂等核对或重试</td>
+</tr>
+</tbody>
+</table>
+</div><div class="chapter-source-bar"><a class="text-link" href="/hagency-desktop/zh-cn/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>返回文档首页</a><a class="text-link" href="https://github.com/hagency-org/hagency-desktop/blob/main/book/src/content/book/zh-cn/12-quick-reference.md" target="_blank" rel="noopener noreferrer">查看 Markdown 源码<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M10 3H3v18h18v-7"></path></svg></a></div><nav class="chapter-pager" aria-label="章节翻页"><a class="pager-card prev" href="/hagency-desktop/zh-cn/11-lifecycle-recovery-troubleshooting/"><span>← 上一章</span><strong>11 · 生命周期管理、中断恢复与排障指南</strong></a><div></div></nav></article><aside class="book-toc" aria-label="本页目录"><span class="eyebrow">本页目录</span><ul class="toc-list"><li><a class="toc-link depth-2" href="#flow-overview">流程图总览</a></li><li><a class="toc-link depth-2" href="#1-常见任务直达路径">1. 常见任务直达路径</a></li><li><a class="toc-link depth-2" href="#2-桌面端快捷键">2. 桌面端快捷键</a></li><li><a class="toc-link depth-2" href="#3-聊天室斜杠命令">3. 聊天室斜杠命令</a></li><li><a class="toc-link depth-2" href="#4-核心术语中英文对照表">4. 核心术语中英文对照表</a></li></ul></aside></div></main><footer class="site-footer"><div class="footer-shell"><div class="footer-inner"><div class="footer-brand"><a class="brand" href="/hagency-desktop/zh-cn/"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true" class="brand-mark"><path d="M9 9v22M31 9v22M9 20h22M9 9l22 22M31 9 9 31" stroke="currentColor" stroke-width="1.2"></path><circle cx="9" cy="9" r="3" fill="currentColor"></circle><circle cx="31" cy="9" r="3" fill="currentColor"></circle><circle cx="9" cy="31" r="3" fill="currentColor"></circle><circle cx="31" cy="31" r="3" fill="currentColor"></circle><circle cx="20" cy="20" r="4" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"></circle></svg><span>hagency<span class="brand-period">.</span></span></a><p>开放工具，共同协作，由人掌舵。</p></div><div class="footer-links"><a href="/hagency-desktop/zh-cn/">文档首页</a><a href="/hagency-desktop/zh-cn/02-deploy-server/">部署指南</a><a href="/hagency-desktop/zh-cn/05-create-first-agent/">使用入门</a><a href="/hagency-desktop/zh-cn/12-quick-reference/">速查表</a><a href="https://hagency.org/" target="_blank" rel="noopener noreferrer">hagency.org ↗</a><a href="https://github.com/hagency-org/hagency-desktop" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><div class="footer-bottom"><span>维护于 hagency-desktop 仓库 · 沿用 hagency.org 视觉规范 · 基于 v0.5.0-rc.22 实测与部署指南整理。</span><span>v0.5.0-rc.22 · 2026-12-08</span></div></div></footer><dialog class="search-dialog" aria-labelledby="search-title" data-search-index="[{&quot;title&quot;:&quot;Hagency 使用与部署文档&quot;,&quot;description&quot;:&quot;先按场景选择你的使用或部署模式，再直接点击下方整体架构图中的任意模块进入对应章节。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/&quot;,&quot;type&quot;:&quot;文档首页&quot;,&quot;keywords&quot;:&quot;home index toc overview handbook 首页 目录 概览&quot;},{&quot;title&quot;:&quot;01 · 认识 Hagency Desktop&quot;,&quot;description&quot;:&quot;介绍 Hagency Desktop 的整体架构、职责分工、桌面导航结构，以及 Agent 工作台里的三类角色视角。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/01-overview/&quot;,&quot;type&quot;:&quot;第 01 章&quot;,&quot;keywords&quot;:&quot;理清原生客户端、本地守护进程、编程 CLI 与服务器之间的职责边界，让后续每一步操作都有清晰坐标。 架构概览 核心概念 三类角色 Hagency Desktop 是基于 Rust 与 Makepad 构建的原生协作客户端。它将 **Matrix 聊天**、**项目空间（Agent Space）** 与 **本机执行的 AI 编程 Agent** 整合在一个桌面应用里，让开发者和团队在同一个对话现场直接向编程 Agent 派发任务、审阅权限、跟进进度并交付成果。\n\n在开始安装之前，先花三分钟建立一个准确的全局心智模型，可以省去后面很多“这个设置该去哪儿找”的困惑。\n\n## 什么在本地，什么在服务器\n\nHagency 将“协作与身份”和“模型执行与凭据”严格切分：\n\n| 层次 | 负责组件 | 管理什么 | 明确不负责什么 |\n| --- | --- | --- | --- |\n| 协作客户端 | **Hagency Desktop** | Matrix 聊天、Space / 房间管理、加密恢复、Agent 配置与审批界面 | 不把你的本地 CLI 密钥上传给服务器 |\n| 本地执行引擎 | **Owner Daemon**（后台守护进程） | 自动发现本机 CLI、拉起 Agent 运行、执行三层策略与后付费账本、应用退出后保持任务不中断 | 不会擅自把本机权限转让给其他设备 |\n| 编程运行时 | **Codex / Claude Code / Octos / Antigravity** | 真正读写工作区、执行受控工具并调用模型 | 不需要复制 API Key 到 Hagency |\n| 协作服务端 | **Hagency Server**（集成 Palpo + Pasion） | Pasion OAuth 登录、Matrix 房间与加密事件传输、Agent 身份、房间绑定与资源池准入 | 不替资源方审批本地模型、目录或工具策略 |\n\n> **关键认知**：个人 Agent 的身份永久归属创建者。把 Agent 的执行切换到另一台电脑，只是变更“执行设备”，**不会**转让所有权，也**不会**复制本地额度账本或清理已消耗 token。\n\n## 桌面主界面的核心入口\n\n打开 Hagency De&quot;},{&quot;title&quot;:&quot;02 · 部署 Hagency Server（自托管）&quot;,&quot;description&quot;:&quot;说明 Hagency Server 集成架构（内嵌 Palpo、Pasion 与管理界面）、Docker 初始化命令、首位管理员创建、资源池配置开关与版本对齐规范。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/02-deploy-server/&quot;,&quot;type&quot;:&quot;第 02 章&quot;,&quot;keywords&quot;:&quot;用集成 Rust 服务端 + PostgreSQL 三库与 TLS 反代完成团队私有化部署。 部署 Hagency Server Docker PostgreSQL TLS 如果你已经有团队管理员提供好的 Hagency Server 地址，可以直接跳到 [第 03 章：安装 Desktop 与 Pasion 登录](../03-install-and-signin/)。若你需要为团队自托管一套完整的协作与 Agent 协调服务端，请按本章完成部署。\n\n## 1. 部署架构：一个进程，三个数据库\n\nHagency Server 是集成式 Rust 服务端，已将 **Palpo（Matrix 核心）、Pasion（OAuth / PKCE 认证）与原生管理 Web UI** 打包在单一部署体系中：\n\n| 组件 | 职责 | 关键说明 |\n| --- | --- | --- |\n| **Hagency Server** | 集成 Matrix 通信、Pasion 授权、项目/Agent/资源池管理 API | 内置集成 Agent Appservice，无需按 Fleet 逐个注册 |\n| **PostgreSQL（3 库）** | 同一 PostgreSQL 实例内维护独立数据库 | 分别承载 `Hagency`、`Palpo` 与 `Pasion` 数据 |\n| **TLS 反向代理** | 终止 HTTPS 流量并转发至 Server 监听端口 | 生产环境必须使用标准域名与有效 TLS 证书 |\n\n> **切勿用独立 Palpo 替代**：单独部署的通用 Palpo 或普通 Matrix 服务器不包含 Hagency 原生管理 API 与 Pasion 发现端点，Desktop 登录时会明确拒绝；也不要使用已废弃的旧 Node 安装器或 Fleet 回调脚本。\n\n## 2. 使用 Docker 快速初始化配置\n\n拉取 `hagency-server` 仓库后，使用官方 `just init-docker` 命令按你的公开访问域名和服务器名生成部署配置（将示例域名替换为你的真实域名）：\n\n```bash\ngit clone https://github.com/hagency-org/hagency-server.git\ncd hagen&quot;},{&quot;title&quot;:&quot;03 · 安装、登录与多账号管理&quot;,&quot;description&quot;:&quot;覆盖 macOS/Windows 安装包选择、Pasion OAuth 登录与注册、同机多账号切换隔离、退出登录与加密恢复密钥备份。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/03-install-and-signin/&quot;,&quot;type&quot;:&quot;第 03 章&quot;,&quot;keywords&quot;:&quot;从选择正确的安装包、通过 Pasion 完成浏览器授权，到多账号数据隔离、端到端加密恢复与常用外观偏好。 安装 Pasion 登录 多账号 端到端加密 Hagency Desktop 采用“一次 Pasion 授权，同时打通 Matrix 聊天与 Agent 管理会话”的登录设计，不再需要手工复制 token 或配置外部机器人脚本。\n\n## 1. 获取与安装客户端\n\n当前版本（`v0.5.0-rc.22`）在 GitHub Releases 提供以下原生安装包与 SHA-256 校验和：\n\n| 平台与架构 | 安装包形式 | 说明 |\n| --- | --- | --- |\n| **macOS（Apple Silicon / ARM64）** | `.dmg` 安装镜像 | 拖入 `/Applications` 后即可正常运行并注册后台托管服务与系统通知权限 |\n| **Windows（x86-64）** | 原生安装程序 | 使用系统凭据管理器保存会话，支持自动发现本机 CLI |\n| **Linux / Intel Mac / 移动端** | 暂未提供本版成品安装包 | 如需尝试可参考仓库 `README.md` 从源码构建 |\n\n> **升级提示**：原地升级时请保留原有账号与本地数据目录，这样加密房间的本地密钥和未结算账本记录才能平滑衔接。仅做“设备验证”并不能恢复已经丢失的旧房间密钥。\n\n## 2. 通过 Pasion 完成首次登录\n\n1. 启动 Hagency Desktop，在登录页输入你的 **Hagency Server** 地址（例如 `https://matrix.example.org`），或从最近服务器下拉列表中选择。\n2. 点击 **Continue**，客户端会检查服务器元数据并显示 `Checking homeserver…`。\n   - 服务器必须声明受支持的 Hagency 协议与 Pasion OAuth 端点；**普通 Matrix 服务器会被明确拒绝**。\n   - 非 HTTPS 地址仅允许本机回环地址，带用户名密码或 `?`、`#` 的异常地址会被拦截。\n3. 点击 **Sign in in browser**，系统默认浏览器会打开 Pasion 登录与授权页。\n4. 完成&quot;},{&quot;title&quot;:&quot;04 · 开启本机托管与接入 4 大编程 CLI&quot;,&quot;description&quot;:&quot;详解本机资源托管（Hosting）初始化、四大本地编程 CLI 的最低版本与自动发现机制、PATH 排查及断开连接边界。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/04-local-hosting-and-clis/&quot;,&quot;type&quot;:&quot;第 04 章&quot;,&quot;keywords&quot;:&quot;让你的电脑安全承接 Agent 执行，自动发现已登录的 Codex、Claude Code、Octos 与 Antigravity，且永不拷贝 API 密钥。 Hosting 托管 CLI 自动发现 Codex Claude Code Octos Antigravity 在 Hagency 里，模型推理与文件操作都在**执行电脑**本地发起。如果你想在这台电脑上创建并运行个人 Agent，或者对外共享资源池，第一步是确认两件事：\n\n1. 本机已经为当前账号开启 **资源托管（Hosting）**；\n2. 至少安装并登录了一款受支持的本地编程 CLI。\n\n## 1. 开启本机资源托管（Hosting）\n\n点击左侧导航栏 **Agent** 打开工作台，再点右上角的 **Hosting / 资源托管**。\n\n- **首次设置**：如果界面提示当前账号尚未在本机托管，点击 **Set up hosting**，按指引完成浏览器授权，随后点击 **Start hosting service** 启动后台守护进程。\n- **后台持久运行**：在 macOS 上，托管服务作为系统 LaunchAgent 运行。**退出 Hagency Desktop 窗口不会中断正在执行的 Agent**，守护进程会继续跑完当前任务并把回复发回房间。\n- **非 macOS 平台**：在 Windows / Linux 上，托管服务以应用进程内托管方式运行，关闭客户端前请先确认没有进行中的长任务。\n- **停用与多账号提醒**：在 Hosting 页可以随时 **Pause / Resume / Stop hosting**。如果你在同一台电脑用不同账号测试，请勿在非正式实例中反复执行 Hosting Setup，以免替换已安装的正式版托管服务。\n\n## 2. 四大本地编程 CLI 的要求与自动发现\n\n从 `v0.5.0-rc.22` 起，Hagency Desktop 跨 macOS、Linux 与 Windows 统一支持**自动发现本机已安装的编程 CLI 并直接复用登录态**——哪怕你是从访达、程序坞或开始菜单直接双击图标启动（不经过终端 shell），客户端与后台守护进程也能正确找到这些工具。\n\n| 运行时 | 最低版本要求 | 凭据与配置复用方式 | 适用特点 |\n| --- | --- | --- | --- |\n| **Codex** | `≥ 0&quot;},{&quot;title&quot;:&quot;05 · 创建你的第一个个人 Agent&quot;,&quot;description&quot;:&quot;完整演示新建本地 Agent 的表单配置、四个详情标签的职责、主人私聊对话规则，以及执行设备迁移方法。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/05-create-first-agent/&quot;,&quot;type&quot;:&quot;第 05 章&quot;,&quot;keywords&quot;:&quot;无需先建项目或群聊，三分钟创建属于自己的具名 Agent，在主人私聊里完成第一次真实任务。 个人 Agent 主人私聊 模型与资源 服务运行 很多新手以为使用 Agent 必须先建好 Project、拉好群、配好资源池。其实完全不需要——**个人本地 Agent 独立于任何项目存在**，建好之后会自动拥有一个只属于你和它的“主人私聊房间”，你可以先在私聊里打磨顺手，日后再随时把它绑定进团队房间。\n\n## 1. 找到创建入口\n\n1. 点击左侧导航栏 **Agent**，进入 **Agent 管理者（Applicant）** 工作台。\n2. 切到 **Agent（我的 Agent）** 标签。\n3. 当本机已托管当前账号时，页面顶部会出现 **添加本地 Agent（Add Local Agent / + 本地 Agent）**，点击进入原生“本地 Agent”面板，选择 **New local agent（新建本地 Agent）**。\n\n> 如果没有看到新建按钮，请先检查面板顶部的 **Hosting / 资源托管**——只有当前账号由这台电脑托管时，才允许在本机创建本地 Agent。\n\n## 2. 填写新建表单\n\n在新建表单中依次确认五项内容：\n\n1. **Agent 名称（Agent name）**：例如 `Atlas`、`Code Reviewer` 或按角色命名的 `Backend Helper`。\n2. **编程运行时（Coding agent）**：在自动探测到的 `Codex`、`Claude Code`、`Octos`、`Antigravity` 中任选其一，并确认本地账号已显示连接成功。\n3. **模型（Model）**：从运行时实际返回的真实模型目录中挑选模型（目录会标注默认推荐项）。如果列表为空，点一次 **Refresh available models**。\n4. **推理强度（Reasoning effort）**：按任务复杂度选择支持的档位（例如 `low / medium / high`；Octos 会沿用 Profile 自身的设置）。\n5. **联网搜索（Live web search）**：默认开启（Octos 隐藏此开关）。它属于该 Agent 级别，会在该 Agent 连&quot;},{&quot;title&quot;:&quot;06 · 创建 Agent 空间、讨论房间与共享项目目录&quot;,&quot;description&quot;:&quot;详解三步向导创建 Agent 空间与讨论房间、共享项目文件夹的创建时机与路径规则、绑定已有 Agent、@ 提及规则与项目接入策略。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/06-projects-spaces-rooms/&quot;,&quot;type&quot;:&quot;第 06 章&quot;,&quot;keywords&quot;:&quot;用 Matrix Space 组织多人与多 Agent 协作，把多个分工房间安全接入同一个项目代码库。 Agent 空间 共享项目目录 房间绑定 @ 提及规则 当任务从个人问答升级为“多位成员 + 多个 Agent 共同推进一个项目”时，最清晰的组织方式是创建一个 **Agent 空间（Agent space）**，再在空间内按职责拆分讨论房间（例如 `#需求`、`#架构`、`#后端`、`#前端`、`#测试`）。\n\n## 1. 三步向导：普通空间、Agent 空间与聊天室\n\n点击桌面会话列表搜索框右侧的 **`+` → 创建空间或聊天室…（Create a space or room…）**，向导第一步会让你在三种对象中做选择：\n\n| 类型 | 适用场景 | 创建后的行为 |\n| --- | --- | --- |\n| **普通空间（Ordinary space）** | 只组织人与人的聊天室，不接入 Agent | 在空间里新建房间并邀请成员即可 |\n| **Agent 空间（Agent space）** | 人与 Agent 协作的项目容器 | 自动关联为 Hagency Project，并支持配置共享项目文件夹 |\n| **聊天室（Chat room）** | 实际收发消息的独立房间 | 必须先选父空间；若父空间是 Agent 空间，房间会自动登记到项目 |\n\n> **Space ≠ 聊天室**：Space 本身不收发聊天消息，而且**加入一个 Space 不会自动加入其中的子房间**。每个子房间都保有自己独立的成员列表、邀请权限与端到端加密设置。\n\n如果之前建过普通空间，想升级为 Agent 项目，可以在向导切到 **Manage space** 标签，点击 **Register this space as an Agent project** 完成登记。\n\n## 2. 共享项目文件夹：一定要在建空间时设置！\n\n如果你希望绑定到这个 Agent 空间里的所有本机 Agent **共用同一个项目文件夹**（例如 5 个角色 Agent 同时协作开发一个代码仓库），请务必牢记下面这条真机实测总结出的关键规则：\n\n> **重要时机**：**共享项目文件夹（Shared project folder）必须在创建 Agent 空&quot;},{&quot;title&quot;:&quot;07 · 额度控制、权限边界与人工审批&quot;,&quot;description&quot;:&quot;深入讲解 Agent / Room / 成员三层策略、后付费 Token 计量与缓存读取口径、工具权限四档模式，以及交互式审批卡的使用规范。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/07-quotas-permissions-approvals/&quot;,&quot;type&quot;:&quot;第 07 章&quot;,&quot;keywords&quot;:&quot;掌握三层限额、先用后计费账本与精确工具审批，把算力成本和本机命令风险稳稳握在手里。 三层限额 后付费账本 工具权限 人工审批卡 把本地编程 CLI 接入团队聊天室，最让人担心的往往是两件事：**“会不会一不小心把月度额度刷爆？”** 和 **“队友 @ 我的 Agent 时，它会不会未经同意在本机执行危险命令？”**\n\nHagency 用 **三层策略交集**、**本地后付费账本** 和 **结构化审批卡** 来回答这两个问题。\n\n## 1. 三层治理作用域：同时生效，最严者胜\n\n打开 Agent 详情的 **限制（Usage &amp; limits）** 标签，你可以分别在三个作用域独立保存规则：\n\n1. **整个 Agent（Entire Agent）**：给这个 Agent 设定全局上限和默认策略。\n2. **某个 Room（One Room）**：给特定项目房间单独画预算红线或收紧权限（未单独保存时沿用 Agent 规则）。\n3. **Room 中的某个成员（One member in a Room）**：输入具体成员的完整 MXID（例如 `@teammate:example.org`）并点击 **Load member settings**，单独限制该成员在这个房间的消费额度与工具权限。\n\n**核心生效原则**：\n\n- **三层同时生效**：整个 Agent 设为“不限制”，**不会**绕过 Room 层或成员层的有限额度。\n- **拒绝优先**：三层中只要任意一层对请求或高风险工具设为 `Deny`，对应操作就会被立刻阻断。\n- **彼此隔离**：实测验证，当某个成员触发其个人上限被拦截时，**主人或其他未超限成员在同一房间的正常提问完全不受影响**。\n\n## 2. 读懂 Token 额度与“先用后计费”口径\n\n在额度配置中，你可以选择 **不限制 Token（No token limit）** 或 **限制 Token（Limited tokens）**，并搭配三种重置周期：\n\n- `Never (cumulative)`：累计总额，不自动重置。\n- `Daily (UTC)`：每天 UTC 00:00 重置。\n- `Monthly (UTC)`：每月 1 日 UTC 00:00 重置&quot;},{&quot;title&quot;:&quot;08 · 与 Agent 高效协作：运行控制、定时提醒与成果交付&quot;,&quot;description&quot;:&quot;涵盖需求确认、运行控制卡（追加指令与停止续做）、应用重启不中断、Agent 定时器、富文本与回答导出、文件交换以及房间常驻角色说明。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/08-daily-agent-collaboration/&quot;,&quot;type&quot;:&quot;第 08 章&quot;,&quot;keywords&quot;:&quot;不只是发消息等结果——善用先问后做、运行中追加指令、平滑停止续做、定时提醒与 Markdown/PDF 导出。 运行控制卡 追加指令 定时提醒 回答导出 和普通聊天机器人不同，Hagency 里的编程 Agent 经常会执行持续数分钟甚至十几分钟的多步工程任务。真正好用的协作体验，关键在于**任务进行中你依然握有方向盘**。\n\n下面这七种交互手法均已在 `v0.5.0-rc.22` 真机环境中完整验证，建议在日常工作中组合使用。\n\n## 1. 让 Agent “先提问，再动笔”\n\n遇到需求文档、架构设计或高影响改动时，最省 Token 也最稳妥的做法，是在首条指令末尾明确加上一句：\n\n```text\n不清楚或存在歧义的地方，先在这个话题里列清单问我，不要自己假设，等我确认后再写文件和提交。\n```\n\n- Agent 会在当前线程里给出结构化的确认清单（支持 Markdown 标题、编号列表、表格与行内代码），然后暂停等待。\n- 你只需在同一话题里一次性给出定案（群聊记得 `@` 对应 Agent），它会沿用完整线程上下文继续执行，不会丢失先前分析。\n- 如果运行时发出了交互式**问题卡（Question card）**，支持单选、多选或 `Other` 自定义输入；每条消息最多显示 3 张卡，过期后 Agent 会按默认继续。\n\n## 2. 用运行控制卡实时纠偏：追加指令 vs 停止续做\n\n当 Agent 开始处理请求时，你的消息下方会出现 `👀` 表情反应以及一张 **运行控制卡（Run card）**，显示运行时类型、实时进展提示和两个核心控制按钮：\n\n### 方式 A：追加到当前运行（Add to current run）\n\n适用场景：任务大方向正确，但你想中途补充一个约束（例如“把新增的验收测试单独放到 `tests/cr001/`，不要动 `server/`”）。\n\n1. 直接在运行卡的输入框里输入补充指令，点击 **追加到当前运行**。\n2. 状态栏会依次推进：**`正在发送…` → `已发送，等待 Agent 确认。` → `Agent 已接收此操作。`**。\n3. 补充要求会直接并入当前正在进行的轮次，**不会**在房间里多造一条新线程或第二个运行卡。\n\n### 方式 B：停止本次运行（Stop thi&quot;},{&quot;title&quot;:&quot;09 · 实战案例：5 个 Agent 协作完成完整研发项目&quot;,&quot;description&quot;:&quot;基于真机多角色实战总结的团队协作剧本，完整展示角色分工、目录隔离、能力探测、并行推进、需求变更 CR-001 处理与收尾流程。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/09-multi-agent-team-scenario/&quot;,&quot;type&quot;:&quot;第 09 章&quot;,&quot;keywords&quot;:&quot;一份完整的端到端多 Agent 研发剧本——如何用 1 个 Agent 空间、5 个分工房间和 3 种运行时协作交付一套工单系统。 多 Agent 协作 实战剧本 并行研发 需求变更 当你不仅想让一个 Agent 写几段脚本，而是想让 **产品、架构、后端、前端、测试五个角色同时在一个代码仓库里有序协作** 时，Hagency Desktop 的优势会彻底释放出来。\n\n本章提炼自一次真实跑通的多角色工程冲刺（构建一套完整的“团队工单与 SLA 管理系统”，包含 33 笔 Git 提交、104 条验收标准、68 条后端测试、16 条前端测试与 218 条端到端用例），你可以直接把这套架构和指令模板复用到自己的研发项目中。\n\n## 1. 团队拓扑与运行时组合\n\n不要把五个角色塞进同一个群聊——**按职能拆房间、按目录划边界、按强项配运行时**，是最容易保持上下文清爽的做法：\n\n| 讨论房间 | 负责阶段 | Agent 角色 | 推荐运行时 | 参考月预算 | 写入目录边界 |\n| --- | --- | --- | --- | --- | --- |\n| `#需求与验收` | 需求、变更单、验收 | **Product** | Claude Code | 4 M | `docs/prd.md`、`docs/acceptance-criteria.md`、`docs/changes/` |\n| `#架构` | 架构 ADR、接口契约 | **Architect** | Codex | 4 M | `docs/adr/`、`docs/api/openapi.yaml`、`docs/data-model.md` |\n| `#后端` | 服务端实现与单测 | **Backend** | Codex | 10 M | `server/`、后端回执脚本 |\n| `#前端` | 管理后台、门户与双语 | **Frontend** | Antigravity / Claude Code | 6 M | `web/`、前端回执脚本 |\n| `#测试与发布` | 契约测试、Playwright E2E | **QA** | Claude Code | 6 M–12 M+ | `docs/test-plan.md`、`tests/` |\n\n- **人类负责人（Lead）**&quot;},{&quot;title&quot;:&quot;10 · 共享资源池：发布算力与跨人申请&quot;,&quot;description&quot;:&quot;完整覆盖资源所有者建池与发布、内联搜人加白名单、服务器管理员准入、申请者申请与启用消息响应、追加额度及停止供给。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/10-resource-pools/&quot;,&quot;type&quot;:&quot;第 10 章&quot;,&quot;keywords&quot;:&quot;把本机已登录的模型容量安全共享给队友，凭据永不离机，额度、白名单与准入边界全部明明白白。 资源池 内联搜人 管理员准入 算力共享 并不是团队里每个人都需要在自己电脑上配置 Codex、Claude Code 或 Antigravity 账号。通过 **资源池（Resource Pools）**，拥有本机 CLI 额度的成员（**资源所有者 / Owner**）可以把可共享容量发布给白名单内的队友（**Agent 管理者 / Applicant**），而本机密钥始终留在原电脑上，池化 Claude 任务也会在隔离容器中运行，不继承宿主私密 hooks。\n\n## 什么时候用本地 Agent，什么时候用资源池？\n\n| 维度 | 个人本地 Agent | 共享资源池 Agent |\n| --- | --- | --- |\n| 执行电脑 | 你自己的电脑 | 资源所有者的电脑 |\n| 是否需要本机装 CLI | 是 | **申请者不需要**，只需资源所有者安装并保持在线 |\n| 权限与上限审批 | 你自己直接配置 | 由资源所有者设定池上限、单 Agent 上限并审批申请 |\n| 典型场景 | 个人日常开发、由你直接托管的多 Agent 冲刺 | 团队共享模型额度、帮非研发同事或跨设备成员提供编码 Agent |\n\n## 1. 资源所有者：创建并发布资源池\n\n切换到 **Agent → 角色下拉 → 资源 Owner**，进入后默认打开 **编码智能体（Coding Agents）** 标签：\n\n1. **选择运行时与可共享模型**：下拉框会自动列出本机已发现的 CLI 与登录态。\n   - 若本机有多个 Octos Profile，会多出一行「配置」供精确选择。\n   - 列表中不可共享的模型会标注「不能共享」，已建过池的模型会标注「已有资源池」。\n   - 若使用 Claude 且当前环境支持容器隔离，可开启 **在容器中运行 Agent**。\n2. **命名与每月上限**：名称仅在本机展示（默认跟随模型名）；通过滑块、快捷预设（`0.5 M / 1 M / 2 M / 5 M`）或精确输入框设置每月 Token 上限（`1 M = 100 万 token`）。\n3. **原生确认登记**：点击 **创&quot;},{&quot;title&quot;:&quot;11 · 生命周期管理、中断恢复与排障指南&quot;,&quot;description&quot;:&quot;梳理 Agent 与房间的启停/离开/退役边界、重启自动恢复条件、未完成命令恢复机制，以及覆盖 CLI、权限、503 与加密的排障对照表。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/11-lifecycle-recovery-troubleshooting/&quot;,&quot;type&quot;:&quot;第 11 章&quot;,&quot;keywords&quot;:&quot;掌握暂停、离开、永久退役、重启恢复与未完成命令的幂等处理，并快速定位真机使用中的高频问题。 生命周期 重启恢复 幂等命令 排障指南 工程协作工具不仅要“顺风时好用”，更要在断网、重启、换电脑或服务器短暂抖动时**状态透明、不丢工作、不重复扣费**。本章汇总 Hagency Desktop 的生命周期控制规则与实战排障经验。\n\n## 1. 暂停、停止、离开房间与永久退役的区别\n\n很多人在清理测试 Agent 或临时停工时容易混淆这四个操作，下面一张表讲清各自边界：\n\n| 操作 | 入口位置 | 影响范围 | 能否恢复 |\n| --- | --- | --- | --- |\n| **单房间暂停（Pause Room）** | Agent 详情 → 服务运行 → 已接入的 Room | 只暂停所选这一个房间，该 Agent 的私聊和其他房间不受影响 | 可随时点 **恢复（Resume）** |\n| **停止处理消息（Stop responding）** | Agent 详情 → 服务运行 | 停止本机上该范围的服务，并将该范围**排除在重启自动恢复之外** | 可随时点 **开始处理消息** |\n| **离开此房间（Leave this Room）** | Agent 详情 → Agent → 高级房间设置 | 让该 Agent 退出指定房间并解除绑定；历史消息保留 | 需要时可重新绑定加回 |\n| **永久停用 Agent（Retire permanently）** | Agent 详情 → Agent 底部（需勾选确认） | 永久停止所有房间服务、自动退出全部房间并归入 `Retired` 列表；Matrix 身份保留用于历史审计 | **不可逆，无法恢复** |\n\n> **操作提醒**：\n> 1. 执行 **离开此房间** 后，房间下拉框会自动跳回「主人私聊」。如果要连续操作多个房间，请务必再次核对当前选中的房间名，并确认勾选框状态，避免误让 Agent 离开主人私聊。\n> 2. 如果把某个测试房间设为「暂停」后又重新「恢复」，暂停期间堆积在房间里的旧消息可能会在恢复后继续触发。若某条旧请求已经过时，请在恢复前确认不再需要，或直接对该测试 Agent 执行清理。\n\n## 2. 重启自动恢复的明确规&quot;},{&quot;title&quot;:&quot;12 · 常见场景速查与快捷键参考&quot;,&quot;description&quot;:&quot;汇总常见任务直达路径对照表、桌面端快捷键、聊天室斜杠命令与中英文核心术语表。&quot;,&quot;href&quot;:&quot;/hagency-desktop/zh-cn/12-quick-reference/&quot;,&quot;type&quot;:&quot;第 12 章&quot;,&quot;keywords&quot;:&quot;忘记某个入口在哪、某个斜杠命令怎么拼、或者中英文术语怎么对应？一页直接查到。 速查表 快捷键 斜杠命令 术语对照 把这一页加进书签，日常使用 Hagency Desktop 时随查随用。\n\n## 1. 常见任务直达路径\n\n| 我想做什么 | 桌面端入口路径 |\n| --- | --- |\n| 检查本机是否已托管当前账号 / 启动后台服务 | 侧边栏 **Agent** → 右上角 **Hosting / 资源托管** |\n| 创建一个新的个人本地 Agent | **Agent → Agent 管理者 → 我的 Agent → 添加本地 Agent → 新建本地 Agent** |\n| 打开某个 Agent 的主人私聊 | **Agent → 我的 Agent → 点开 Agent → Agent 标签 → 打开私聊（Open private chat）** |\n| 修改模型、推理强度、联网搜索或工作目录 | **Agent 详情 → 模型与资源（Model &amp; resources）**（保存后重启服务生效） |\n| 给某个房间或某个成员单独设 Token 上限 | **Agent 详情 → 限制（Usage &amp; limits）** → 选择「某个 Room」或「Room 中的某个成员」 |\n| 开启或关闭「逐个工具询问 / 完全信任」 | **Agent 详情 → 限制（Usage &amp; limits）** → 高风险工具策略 |\n| 审批挂起的请求或工具调用 | 聊天内审批卡，或 **Agent 详情 → 服务运行（Service）→ 待审批请求** |\n| 新建一个带共享项目文件夹的团队项目 | 聊天列表 **`+` → 创建空间或聊天室… → Agent 空间**（创建时勾选共享项目文件夹） |\n| 把已有 Agent 加进讨论房间 | 房间右上角 **聊天信息 → 成员 → 添加 Agent**，或 **Agent 详情 → 添加房间绑定** |\n| 开启多人房间「同一话题内自动回复」 | **Agent 详情 → Agent → 高级房间设置 → Room 回复方式** |\n| 把本机 CLI 额度发布成共享资源池 | **Agent → 角色下拉 → 资源 Owner &quot;}]" data-empty="没有找到匹配内容，试试“Docker”、“Agent”、“额度”、“空间”或“资源池”。"><div class="search-dialog-top"><h2 id="search-title">搜索文档</h2><button class="icon-button search-close" type="button" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><label class="search-input-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5"></path></svg><span class="sr-only">搜索文档</span><input type="search" placeholder="搜索部署命令、Agent 配置、额度或报错…" autocomplete="off"></label><p class="search-hint">直达任意部署指南、使用流程或排障条目。</p><div class="search-results" aria-live="polite"></div><div class="search-bottom"><kbd>ESC</kbd><span>关闭</span><span>⌘ / Ctrl + K</span></div></dialog><dialog class="screenshot-dialog" aria-labelledby="screenshot-title" aria-describedby="screenshot-description" data-screenshot-dialog data-loading="正在加载图片…" data-error="图片加载失败，请打开原图查看。"><div class="screenshot-dialog-heading"><div><p class="screenshot-dialog-meta" data-screenshot-metadata></p><h2 id="screenshot-title">界面截图预览</h2></div><button type="button" class="icon-button" data-screenshot-close aria-label="关闭" autofocus><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="screenshot-toolbar"><p id="screenshot-description"></p><div><button type="button" data-screenshot-zoom aria-pressed="false" data-actual="实际大小" data-fit="适应宽度">实际大小</button><a data-screenshot-original target="_blank" rel="noopener noreferrer">打开原图<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" class aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M10 3H3v18h18v-7"></path></svg></a></div></div><p class="screenshot-load-status" role="status" data-screenshot-status hidden></p><div class="screenshot-image-scroll" data-screenshot-image tabindex="0" role="region" aria-label="完整截图，可滚动查看"></div></dialog><script type="module" src="/hagency-desktop/_astro/BookLayout.astro_astro_type_script_index_0_lang.BnQSs4kS.js"></script></body></html>
