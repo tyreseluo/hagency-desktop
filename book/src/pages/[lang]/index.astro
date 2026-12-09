@@ -46,10 +46,10 @@ const grouped = parts.map(part => ({
       <!-- 02. Running & Deployment Modes  ->  03. Clickable Overall Architecture Diagram -->
       <ArchitectureMap lang={lang} />
 
-      <!-- 04. Step-by-Step Interactive Flowcharts -->
+      <!-- Step-by-Step Interactive Flowcharts -->
       <section id="master-flow" class="cover-flow-section" aria-label={t(ui.masterFlowTitle, lang)}>
-        <div class="cover-strip-head">
-          <span class="eyebrow">04 / {t(ui.masterFlowTitle, lang)}</span>
+        <div class="cover-section-heading">
+          <h2>{t(ui.masterFlowTitle, lang)}</h2>
         </div>
         <ScenarioFlow lang={lang} views={coverFlows} flowId="cover" client:only="react">
           <div slot="fallback" class="flow-fallback" data-flow-fallback="cover">
@@ -65,10 +65,10 @@ const grouped = parts.map(part => ({
         </ScenarioFlow>
       </section>
 
-      <!-- 05. Complete 4-Part Documentation Directory -->
+      <!-- Complete 4-Part Documentation Directory -->
       <section id="toc" class="cover-strip-section" aria-label={t(ui.partsTitle, lang)}>
-        <div class="cover-strip-head">
-          <span class="eyebrow">05 / {t(ui.partsTitle, lang)}</span>
+        <div class="cover-section-heading">
+          <h2>{t(ui.partsTitle, lang)}</h2>
         </div>
 
         <div class="chapter-strip-grid">
