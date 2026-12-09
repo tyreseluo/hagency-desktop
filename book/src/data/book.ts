@@ -104,6 +104,7 @@ export interface HagencyMode {
   number: string;
   accent: 'blue' | 'amber' | 'teal';
   category: Text;
+  prereq: Text;
   title: Text;
   tagline: Text;
   entrySlug: string;
@@ -116,7 +117,8 @@ export const hagencyModes: HagencyMode[] = [
     id: 'local',
     number: '01',
     accent: 'blue',
-    category: b('USAGE · 10 MIN', '使用 · 个人单机'),
+    category: b('USAGE · PERSONAL', '使用模式 · 个人单机'),
+    prereq: b('No server deploy', '连已有服务端'),
     title: b('Local Personal Mode', '个人本地模式'),
     tagline: b(
       'Sign in to an existing server, reuse your 4 local CLIs with zero key upload, and drive Agents directly in DM.',
@@ -130,7 +132,8 @@ export const hagencyModes: HagencyMode[] = [
     id: 'team',
     number: '02',
     accent: 'amber',
-    category: b('USAGE · SHARED REPO', '协作 · 团队项目'),
+    category: b('USAGE · TEAM', '使用模式 · 团队协作'),
+    prereq: b('Shared repo', '共享项目目录'),
     title: b('Multi-Agent Team Mode', '多 Agent 团队协作'),
     tagline: b(
       'Create an Agent Space with a shared repo folder, bind role Agents to rooms, and ship in parallel under quota & approval guardrails.',
@@ -144,7 +147,8 @@ export const hagencyModes: HagencyMode[] = [
     id: 'pool',
     number: '03',
     accent: 'teal',
-    category: b('SHARING · SANDBOXED', '共享 · 算力复用'),
+    category: b('USAGE · SHARING', '使用模式 · 算力共享'),
+    prereq: b('No local CLI needed', '协作者免装 CLI'),
     title: b('Resource Pool Mode', '资源池共享模式'),
     tagline: b(
       'Owners publish local CLI capacity with monthly caps and allowlists; teammates request isolated Agents without local CLIs.',
@@ -158,7 +162,8 @@ export const hagencyModes: HagencyMode[] = [
     id: 'self-hosted',
     number: '04',
     accent: 'teal',
-    category: b('DEPLOY · PRIVATE', '部署 · 私有化'),
+    category: b('DEPLOY · ENTERPRISE', '部署模式 · 私有化'),
+    prereq: b('Own server & TLS', '需自备服务器与域名'),
     title: b('Enterprise Self-Hosted', '企业自托管模式'),
     tagline: b(
       'Self-host the single-process Rust Hagency Server (Palpo + Pasion + 3 PG DBs + TLS) with full data sovereignty.',

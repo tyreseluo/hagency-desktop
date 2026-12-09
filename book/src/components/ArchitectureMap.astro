@@ -23,15 +23,15 @@ const modeMap = Object.fromEntries(hagencyModes.map(m => [m.id, m.archNodes]));
   data-mode-nodes={JSON.stringify(modeMap)}
   aria-label={t(b('Hagency modes and clickable overall architecture', 'Hagency 模式总览与整体架构图'), lang)}
 >
-  <!-- 1. At-a-glance 4 Hagency Modes -->
-  <div class="modes-section">
+  <!-- 02. Running & Deployment Modes -->
+  <div id="hagency-modes" class="modes-section">
     <div class="section-bar">
       <span class="eyebrow">
-        {t(b('01 / CHOOSE YOUR MODE', '01 / 一眼看懂 HAGENCY 四大模式'), lang)}
+        {t(b('02 / RUNNING & DEPLOYMENT MODES', '02 / HAGENCY 有哪些运行与部署模式'), lang)}
       </span>
       <span class="section-bar-hint">
         {t(
-          b('Click a mode to highlight its path in the architecture below, or jump straight into its guide.', '点击模式卡片可在下方架构图高亮对应链路，或直接进入对应章节。'),
+          b('3 usage modes on an existing Server + 1 private self-hosted deployment mode. Click to highlight its path below.', '前 3 种可直连已有服务端使用，第 4 种用于企业私有化部署；点击可在下方架构图高亮对应链路。'),
           lang,
         )}
       </span>
@@ -46,6 +46,7 @@ const modeMap = Object.fromEntries(hagencyModes.map(m => [m.id, m.archNodes]));
             </span>
           </div>
           <h2>{t(mode.title, lang)}</h2>
+          <span class="mode-prereq">{t(mode.prereq, lang)}</span>
           <p>{t(mode.tagline, lang)}</p>
           <div class="mode-card-actions">
             <button
@@ -66,12 +67,12 @@ const modeMap = Object.fromEntries(hagencyModes.map(m => [m.id, m.archNodes]));
     </div>
   </div>
 
-  <!-- 2. Clickable Overall Architecture Diagram -->
-  <div class="arch-section">
+  <!-- 03. Clickable Overall Architecture Diagram -->
+  <div id="overall-architecture" class="arch-section">
     <div class="arch-bar">
       <div class="arch-bar-title">
         <span class="eyebrow">
-          {t(b('02 / OVERALL ARCHITECTURE · CLICK ANY MODULE TO OPEN DOCS', '02 / 整体架构图 · 点击任意模块直达具体文档'), lang)}
+          {t(b('03 / OVERALL ARCHITECTURE · CLICK ANY MODULE TO OPEN DOCS', '03 / 整体架构图 · 点击任意模块直达具体文档'), lang)}
         </span>
       </div>
       <div class="arch-filter-pills" role="group" aria-label={t(b('Filter architecture by mode', '按模式高亮架构'), lang)}>
