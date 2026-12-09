@@ -6,15 +6,18 @@ Includes the in-tree Client library HTTP loss/replay tests.
 Server PostgreSQL integration tests must separately use a disposable database.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "crates/hagency-client"
+BUNDLE_CHECKS = ("check_personal_configuration", "check_personal_settings", "check_resource_alerts", "check_status_layout")
 
 
 def main():
@@ -66,12 +69,17 @@ def main():
             result = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
         text = log.read_text()
         count = sum(int(n) for n in re.findall(r"test result: ok\. (\d+) passed;", text))
+        if name in BUNDLE_CHECKS:
+            summary = re.findall(r'\{"passed": (\d+), "total": (\d+)\}', text)
+            count = int(summary[-1][1]) if summary else 0
+            if not summary or int(summary[-1][0]) != count:
+                count = 0
         unchanged = native_lock is None or native_lock == (ROOT / 'Cargo.lock').read_bytes().split(b'[[patch.unused]]', 1)[0]
-        passed = result.returncode == 0 and unchanged and (not rust_tests or count > 0)
+        passed = result.returncode == 0 and unchanged and (not (rust_tests or name in BUNDLE_CHECKS) or count > 0)
         if not unchanged:
             with log.open('a') as stream:
                 stream.write('\nNative framework check changed resolved Cargo.lock packages; reconcile and review before retrying.\n')
-        results.append({"check": name, "passed": passed, "tests": count if rust_tests else None})
+        results.append({"check": name, "passed": passed, "tests": count if rust_tests or name in BUNDLE_CHECKS else None})
         (output / "report.json").write_text(json.dumps(results, indent=2) + "\n")
         print(name, "PASS" if passed else "FAIL", flush=True)
         if not passed:
@@ -82,9 +90,36 @@ def main():
     run("owner-source-pins", ["python3", "tools/check-owner-source-pins.py"])
     run("owner-source-boundary", ["python3", "tools/test-owner-source-pins.py"])
     run("package", ["bash", "tools/package-system-apps/check.sh"])
-    run("script-vm", ["cargo", "build", "--locked", "--manifest-path", "tools/hagency-script-review/Cargo.toml"])
-    vm = ROOT / "tools/hagency-script-review/target/debug/hagency-script-review"
-    for name in ["check_full_bundle", "check_agent_budget", "check_agent_control", "check_agent_work", "check_pool_application", "check_entry_workspaces", "check_account_identity", "check_accounts", "check_owner_tasks", "check_encrypted_approvals", "check_pool_fixes", "check_shared_web", "check_settings_stability", "check_background_observations", "check_publication_first", "check_owner_dashboard_approvals", "check_interrupted_calls"]:
+    vm_build = run("script-vm", ["cargo", "build", "--locked", "--manifest-path", "tools/hagency-script-review/Cargo.toml", "--message-format=json"])
+    vm_receipt = output / "script-vm.json"
+    if not reached_start:
+        if not vm_receipt.is_file():
+            raise SystemExit('Cannot reuse an unpinned script VM; resume at script-vm')
+        pinned = json.loads(vm_receipt.read_text())
+        vm = Path(pinned['executable'])
+        if not vm.is_file() or hashlib.sha256(vm.read_bytes()).hexdigest() != pinned['sha256']:
+            raise SystemExit('Pinned script VM changed; resume at script-vm')
+    else:
+        artifacts = [json.loads(line) for line in vm_build.splitlines() if line.startswith('{')]
+        executables = [item['executable'] for item in artifacts if item.get('reason') == 'compiler-artifact' and item.get('target', {}).get('name') == 'hagency-script-review' and item.get('executable')]
+        if len(executables) != 1:
+            raise SystemExit('Expected one freshly built script VM')
+        executable = Path(executables[0])
+        digest = hashlib.sha256(executable.read_bytes()).hexdigest()
+        # Another worktree may rebuild the shared target's public binary during
+        # this gate. Keep this run's VM in that same target, pinned to its bytes.
+        vm = executable.with_name(executable.stem + '-' + digest + executable.suffix)
+        if not vm.is_file():
+            temporary = vm.with_name(vm.name + f'.{os.getpid()}.tmp')
+            shutil.copy2(executable, temporary)
+            if hashlib.sha256(temporary.read_bytes()).hexdigest() != digest:
+                temporary.unlink()
+                raise SystemExit('Script VM changed while pinning; resume at script-vm')
+            temporary.replace(vm)
+        if hashlib.sha256(vm.read_bytes()).hexdigest() != digest:
+            raise SystemExit('Pinned script VM differs from its build; resume at script-vm')
+        vm_receipt.write_text(json.dumps({'executable': str(vm), 'sha256': digest}, indent=2) + '\n')
+    for name in ["check_full_bundle", "check_agent_budget", "check_agent_control", "check_agent_work", "check_pool_application", "check_entry_workspaces", "check_account_identity", "check_accounts", "check_owner_tasks", "check_encrypted_approvals", "check_pool_fixes", "check_shared_web", "check_settings_stability", "check_background_observations", "check_publication_first", "check_owner_dashboard_approvals", "check_interrupted_calls", *BUNDLE_CHECKS]:
         run(name, ["python3", f"apps/hagency/tests/{name}.py", str(vm), "--output", str(output / name)])
     # Keep these together: a budget fix must not erase rendering, activity or answer actions.
     for name, pattern in [

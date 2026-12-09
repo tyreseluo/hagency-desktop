@@ -2,12 +2,12 @@
 """Real Splash callbacks for native-reviewed personal configuration, EN/CN."""
 import argparse,json,subprocess
 from pathlib import Path
-from check_full_bundle import APP,fixture
+from bundle_fixture import run_cases
 SETUP=r'''
-let H=mod.hagency let A=mod.personal_configuration_actions let p=H.personal_config
+let p=H.personal_config
 A.redraw=fn(){return nil} A.save=fn(){return true}
 H.busy=false H.command=nil H.notice="" H.ready=true H.personal_id="agent_a" H.page="personal_agent" H.saved_commands=[]
-let calls=[] let replies=[]
+let replies=callbacks
 host.request=fn(service,args,reply){calls.push({service:service args:args}) replies.push(reply)}
 let row={id:"agent_a" displayName:"My agent" state:"active" generation:3 executionDeviceId:"device_a"}
 let observation={policyRevision:4 budget:{kind:"tokens" tokens:1000 period:"utc_month"} requests:"ask_owner" highRiskTools:"rules" toolRuleCount:2 directoryRuleCount:1 knownConsumedTokens:17 heldTokens:50 model:{model:"qualified" reasoningEffort:"low" webSearch:false workspaceConfigured:true}}
@@ -17,11 +17,6 @@ let choices={agentId:"agent_a" generation:3 profileDigest:"digest-original" curr
 let receipt={protocol:"hagency-personal-settings-v1" commandId:"original" agentId:"agent_a" saved:true profileDigest:"new-digest"}
 let start=fn(){A.open_personal_model() replies[0]({is_ok:true data:choices})}
 let send=fn(){A.submit_personal_model() replies[1]({is_ok:true data:{commandId:"original"}})}
-let widgets=[] let texts=[]
-let visit=fn(n){if !n.is_object(){return} for index key child in n{widgets.push({name:key.to_string() value:child}) if key.to_string()=="text" && child.is_string(){texts.push(child)} visit(child)}}
-let find=fn(name){for row in widgets{if row.name==name{return row.value}} return nil}
-let count=fn(name){let total=0 for row in widgets{if row.name==name{total=total+1}} return total}
-let has=fn(text){for value in texts{if value==text{return true}} return false}
 '''
 CASES={
 'definite_conflict_closes_only_exact_failed_request':'start() send() replies[2]({is_ok:false error:"local_revision_conflict"}) assert(H.command==nil && p.draft==nil && calls[3].service=="hagency.intent.pending") replies[3]({is_ok:true data:{commands:[{commandId:"original" hasReply:true},{commandId:"other" hasReply:true}]}}) assert(calls[4].service=="hagency.intent.acknowledge" && calls[4].args.commandId=="original" && calls.len()==5)',
@@ -39,16 +34,18 @@ CASES={
 'no_observation_no_request':'detail.settings.observation=nil A.open_personal_model() assert(calls.len()==0)',
 'more_than_256_models_refused':'A.open_personal_model() let model=choices.models[0] choices.models=[] for i in 0..257{choices.models.push(model)} replies[0]({is_ok:true data:choices}) assert(p.choices==nil)',
 'more_than_16_efforts_refused':'A.open_personal_model() choices.models[0].reasoningEfforts=[] for i in 0..17{choices.models[0].reasoningEfforts.push("low")} replies[0]({is_ok:true data:choices}) assert(p.choices==nil)',
-'page_only_16_models':'let model=choices.models[0] choices.models=[] for i in 0..33{choices.models.push({runtime:"codex" model:"m"+i displayName:"Model "+i reasoningEfforts:["low"]})} start() RENDER assert(count("personal_model_choice")==16) find("personal_models_next").on_click() assert(p.offset==16)',
-'no_models_honest':'choices.models=[] start() RENDER assert(find("personal_model_submit")!=nil && !find("personal_model_submit").enabled && has(A.t("The execution device reported no qualified model choices.","执行设备未上报可用模型。")))',
+'page_only_16_models':'let model=choices.models[0] choices.models=[] for i in 0..33{choices.models.push({runtime:"codex" model:"m"+i displayName:"Model "+i reasoningEfforts:["low"]})} start() render() assert(count("personal_model_choice")==16) button("personal_models_next").on_click() assert(p.offset==16)',
+'no_models_honest':'choices.models=[] start() render() assert(button("personal_model_submit")!=nil && !button("personal_model_submit").enabled && has(A.t("No models reported","设备未上报可用模型")))',
 'current_unqualified_requires_choice':'choices.current.model="stale" start() assert(p.draft.model=="" && !A.personal_model_valid())',
 'invented_model_refused':'start() A.personal_model_pick("codex","invented") assert(p.draft.model=="qualified") p.draft.model="invented" A.submit_personal_model() assert(calls.len()==1 && H.command==nil)',
 'invented_reasoning_refused':'start() A.personal_model_effort("invented") assert(p.draft.reasoningEffort=="low") p.draft.reasoningEffort="invented" assert(!A.personal_model_valid())',
-'selection_requires_explicit_effort':'start() RENDER find("personal_model_choice").on_click() assert(p.draft.reasoningEffort=="" && !A.personal_model_valid()) A.personal_model_effort("high") assert(A.personal_model_valid())',
-'callbacks_web_and_workspace':'start() RENDER find("personal_model_search").on_click() find("personal_workspace_default").on_click() assert(!p.draft.webSearch && p.draft.workspace=="default")',
-'absent_workspace_defaults':'choices.workspaceConfigured=false start() RENDER assert(p.draft.workspace=="default" && find("personal_workspace_preserve")==nil) p.draft.workspace="preserve" assert(!A.personal_model_valid())',
+'selection_keeps_supported_effort':'start() render() button("personal_model_choice").on_click() assert(p.draft.reasoningEffort=="low" && A.personal_model_valid()) A.personal_model_effort("high") assert(A.personal_model_valid())',
+'unsupported_effort_falls_back_with_explanation':'start() p.draft.reasoningEffort="high" choices.models.push({runtime:"codex" model:"other" displayName:"Other" reasoningEfforts:["low"]}) A.personal_model_pick("codex","other") assert(p.draft.reasoningEffort=="low" && A.personal_model_valid() && H.local_effort_note!="")',
+'no_compatible_effort_requires_choice':'start() choices.models.push({runtime:"codex" model:"other" displayName:"Other" reasoningEfforts:["high"]}) A.personal_model_pick("codex","other") assert(p.draft.reasoningEffort=="" && !A.personal_model_valid() && H.local_effort_note!="") A.personal_model_effort("high") assert(A.personal_model_valid() && H.local_effort_note=="")',
+'callbacks_web_and_workspace':'start() render() button("personal_model_search").on_click() button("personal_workspace_default").on_click() assert(!p.draft.webSearch && p.draft.workspace=="default")',
+'absent_workspace_defaults':'choices.workspaceConfigured=false start() render() assert(p.draft.workspace=="default" && button("personal_workspace_preserve")==nil) p.draft.workspace="preserve" assert(!A.personal_model_valid())',
 'no_script_path_or_credentials':'start() send() assert(calls[2].service=="hagency.personal_agents.model.save") assert(calls[2].args.to_json()=={agentId:"agent_a" expectedGeneration:3 expectedProfileDigest:"digest-original" runtime:"codex" model:"qualified" reasoningEffort:"low" webSearch:true workspace:"preserve" commandId:"original"}.to_json()) assert(H.command.nativeRecover)',
-'valid_receipt_ack_original':'start() send() replies[2]({is_ok:true data:receipt}) assert(H.command==nil && p.result==receipt && calls[3].service=="hagency.intent.acknowledge" && calls[3].args.commandId=="original" && calls[4].service=="hagency.personal_agents.get")',
+'valid_receipt_ack_original':'start() send() replies[2]({is_ok:true data:receipt}) assert(H.command==nil && p.result==receipt && calls[3].service=="hagency.intent.acknowledge" && calls[3].args.commandId=="original" && calls[4].service=="hagency.personal_agents.model.choices" && calls[5].service=="hagency.personal_agents.status" && calls[6].service=="hagency.personal_agents.get" && calls[6].args.id=="agent_a")',
 'mismatched_receipt_retains_original':'start() send() receipt.agentId="other" replies[2]({is_ok:true data:receipt}) assert(H.command.args.commandId=="original" && H.command.nativeRecover && p.result==nil && calls.len()==3)',
 'uncertain_retries_only_original_id':'start() send() replies[2]({is_ok:false error:"management_outcome_unknown"}) A.retry_command() assert(calls[3].service=="hagency.intent.retry" && calls[3].args.to_json()=={commandId:"original"}.to_json()) replies[3]({is_ok:true data:{operation:"personal_agent_model" data:receipt}}) assert(H.command==nil && p.result==receipt)',
 'restart_recovery_no_editor':'start() send() H.busy=false A.retry_command() assert(calls[3].service=="hagency.intent.retry")',
@@ -64,12 +61,6 @@ CASES={
 'busy_does_not_replace_draft':'start() H.busy=true A.personal_model_pick("codex","qualified") A.submit_personal_model() assert(p.draft.reasoningEffort=="low" && calls.len()==1)',
 }
 def main():
- p=argparse.ArgumentParser();p.add_argument('vm',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
- source=(APP/'bundle/main.splash').read_text();start=source.index('        if H.page=="personal_model"{');end=source.index('        if H.page == "personal_agents" {',start)
- render='\nlet tree=View{\n'+source[start:end]+'\n}\nvisit(tree)\n';results=[]
- for lang in ['en','zh-CN']:
-  prefix=fixture(source+'\nmod.personal_configuration_actions=A\n',lang)
-  for name,body in CASES.items():
-   script=a.output/f'{lang}-{name}.splash';script.write_text(prefix+SETUP+body.replace('RENDER',render)+'\ntrue\n');r=subprocess.run([str(a.vm.resolve()),'eval',str(script)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);script.with_suffix('.log').write_text(r.stdout);results.append({'case':name,'language':lang,'passed':r.returncode==0})
- (a.output/'report.json').write_text(json.dumps({'checks':results},indent=2)+'\n');print(json.dumps({'passed':sum(x['passed'] for x in results),'total':len(results)}));raise SystemExit(not all(x['passed'] for x in results))
+ p=argparse.ArgumentParser();p.add_argument('vm',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ raise SystemExit(not run_cases(a.vm,a.output,SETUP,CASES))
 if __name__=='__main__':main()
