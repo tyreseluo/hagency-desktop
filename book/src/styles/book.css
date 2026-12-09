@@ -270,11 +270,20 @@ html[data-theme='light'] .theme-moon { display: block; }
   color: var(--text);
   margin-top: 8px;
 }
+.whatis-subtitle {
+  font-size: 17px;
+  font-weight: 540;
+  line-height: 1.45;
+  color: var(--teal);
+  margin-top: 9px;
+  letter-spacing: -0.01em;
+}
 .whatis-lead {
-  font-size: 14.5px;
-  line-height: 1.68;
-  color: var(--muted);
-  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  opacity: 0.78;
+  margin-top: 7px;
   max-width: 480px;
 }
 .whatis-actions {
@@ -650,10 +659,11 @@ html[data-theme='light'] .theme-moon { display: block; }
   color: var(--text);
 }
 .chapter-doc-header .chapter-lead {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-  margin-top: 8px;
+  color: var(--teal);
+  font-size: 16px;
+  font-weight: 480;
+  line-height: 1.6;
+  margin-top: 9px;
 }
 .chapter-doc-header .chapter-meta { margin-top: 14px; }
 

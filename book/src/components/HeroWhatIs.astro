@@ -17,11 +17,20 @@ const isZh = lang === 'zh-cn';
         {t(b('HAGENCY · v0.5.0-rc.22', 'HAGENCY · v0.5.0-rc.22'), lang)}
       </span>
       <h1>{t(bookMeta.heroTitle, lang)}</h1>
+      <p class="whatis-subtitle">
+        {t(
+          b(
+            'Human-directed AI coding on Matrix E2EE.',
+            '基于 Matrix 端到端加密的人机协同编程平台。',
+          ),
+          lang,
+        )}
+      </p>
       <p class="whatis-lead">
         {t(
           b(
-            'Human-directed AI coding on Matrix E2EE — bring your signed-in local CLIs into private chats, team rooms, and shared pools with zero API key upload.',
-            '基于 Matrix 端到端加密的人机协同编程平台——复用本机已登录 CLI，凭据永不上传，协作与审批由人掌舵。',
+            'Bring your signed-in local CLIs into private chats, team rooms, and shared pools — with zero API key upload.',
+            '复用本机已登录 CLI，接入私聊、团队房间与共享资源池——凭据永不上传，协作与审批由人掌舵。',
           ),
           lang,
         )}
